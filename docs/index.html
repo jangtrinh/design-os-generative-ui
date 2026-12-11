@@ -3,20 +3,27 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>DESIGN:OS Generative UI — Stream-first interactive visual runtime for AI agents — 60fps morphdom, WebGL, and zero-flicker DOM reconciliation.</title>
-<meta name="description" content="Source-available generative UI runtime and guidelines for Claude Artifacts, ChatGPT Canvas, and Gemini: streaming HTML sanitizer, morphdom diffing, Chart.js, KaTeX, Mermaid, and Three.js.">
+<title>DESIGN:OS Generative UI: stream-first AI runtime</title>
+<meta name="description" content="DESIGN:OS Generative UI is free and source-available (PolyForm Shield): visual runtime and guidelines for Claude Artifacts, ChatGPT Canvas, and Gemini.">
 <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
 <link rel="canonical" href="https://jangtrinh.github.io/design-os-generative-ui/">
+<link rel="alternate" hreflang="en" href="https://jangtrinh.github.io/design-os-generative-ui/">
+<link rel="alternate" hreflang="vi" href="https://jangtrinh.github.io/design-os-generative-ui/vi/">
+<link rel="alternate" hreflang="x-default" href="https://jangtrinh.github.io/design-os-generative-ui/">
 <link rel="alternate" type="text/plain" href="https://jangtrinh.github.io/design-os-generative-ui/llms.txt" title="LLM documentation">
 <meta property="og:type" content="website">
-<meta property="og:title" content="DESIGN:OS Generative UI — Stream-first interactive visual runtime for AI agents — 60fps morphdom, WebGL, and zero-flicker DOM reconciliation.">
-<meta property="og:description" content="Source-available generative UI runtime and guidelines for Claude Artifacts, ChatGPT Canvas, and Gemini: streaming HTML sanitizer, morphdom diffing, Chart.js, KaTeX, Mermaid, and Three.js.">
+<meta property="og:locale" content="en_US">
+<meta property="og:locale:alternate" content="vi_VN">
+<meta property="og:title" content="DESIGN:OS Generative UI: stream-first AI runtime">
+<meta property="og:description" content="DESIGN:OS Generative UI is free and source-available (PolyForm Shield): visual runtime and guidelines for Claude Artifacts, ChatGPT Canvas, and Gemini.">
 <meta property="og:url" content="https://jangtrinh.github.io/design-os-generative-ui/">
 <meta property="og:image" content="https://jangtrinh.github.io/design-os-generative-ui/images/cover.png">
+<meta property="og:image:alt" content="Axonometric line drawing of a control panel, the DESIGN:OS Generative UI cover">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="DESIGN:OS Generative UI — Stream-first interactive visual runtime for AI agents — 60fps morphdom, WebGL, and zero-flicker DOM reconciliation.">
-<meta name="twitter:description" content="Source-available generative UI runtime and guidelines for Claude Artifacts, ChatGPT Canvas, and Gemini: streaming HTML sanitizer, morphdom diffing, Chart.js, KaTeX, Mermaid, and Three.js.">
+<meta name="twitter:title" content="DESIGN:OS Generative UI: stream-first AI runtime">
+<meta name="twitter:description" content="DESIGN:OS Generative UI is free and source-available (PolyForm Shield): visual runtime and guidelines for Claude Artifacts, ChatGPT Canvas, and Gemini.">
 <meta name="twitter:image" content="https://jangtrinh.github.io/design-os-generative-ui/images/cover.png">
+<meta name="twitter:image:alt" content="Axonometric line drawing of a control panel, the DESIGN:OS Generative UI cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400..700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
@@ -27,22 +34,55 @@
     {
       "@type": "SoftwareSourceCode",
       "name": "DESIGN:OS Generative UI",
-      "description": "Source-available generative UI runtime and guidelines for Claude Artifacts, ChatGPT Canvas, and Gemini: streaming HTML sanitizer, morphdom diffing, Chart.js, KaTeX, Mermaid, and Three.js.",
+      "description": "DESIGN:OS Generative UI is free and source-available (PolyForm Shield): visual runtime and guidelines for Claude Artifacts, ChatGPT Canvas, and Gemini.",
       "url": "https://jangtrinh.github.io/design-os-generative-ui/",
       "codeRepository": "https://github.com/jangtrinh/design-os-generative-ui",
       "license": "https://polyformproject.org/licenses/shield/1.0.0",
-      "author": { "@type": "Person", "name": "jangtrinh", "url": "https://github.com/jangtrinh" },
-      "keywords": "source available, developer tools, cli, library, software architecture"
+      "dateModified": "2026-12-11",
+      "isAccessibleForFree": true,
+      "author": { "@type": "Person", "name": "Jang Trinh", "url": "https://github.com/jangtrinh" },
+      "keywords": "source-available, PolyForm Shield, generative UI, coding agents, morphdom"
+    },
+    {
+      "@type": "WebPage",
+      "name": "DESIGN:OS Generative UI: stream-first AI runtime",
+      "url": "https://jangtrinh.github.io/design-os-generative-ui/",
+      "inLanguage": "en",
+      "dateModified": "2026-12-11",
+      "isPartOf": {
+        "@type": "WebSite",
+        "name": "DESIGN:OS Generative UI",
+        "url": "https://jangtrinh.github.io/design-os-generative-ui/"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "DESIGN:OS Generative UI",
+          "item": "https://jangtrinh.github.io/design-os-generative-ui/"
+        }
+      ]
     },
     {
       "@type": "FAQPage",
       "mainEntity": [
         {
           "@type": "Question",
+          "name": "Is DESIGN:OS Generative UI free?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. DESIGN:OS Generative UI is free. Nothing is sold. It is source-available (PolyForm Shield): free to use and modify, including for commercial work, but you may not resell it or offer a product that competes with it."
+          }
+        },
+        {
+          "@type": "Question",
           "name": "What is DESIGN:OS Generative UI?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "DESIGN:OS Generative UI is a source-available tool designed for developers and engineering teams. Source-available generative UI runtime and guidelines for Claude Artifacts, ChatGPT Canvas, and Gemini: streaming HTML sanitizer, morphdom diffing, Chart.js, KaTeX, Mermaid, and Three.js."
+            "text": "DESIGN:OS Generative UI is a free, source-available (PolyForm Shield) generative UI runtime and set of guidelines for Claude Artifacts, ChatGPT Canvas, and Gemini. The README describes a streaming HTML sanitizer, morphdom diffing, and guidelines for Chart.js, KaTeX, Mermaid, and Three.js."
           }
         },
         {
@@ -50,15 +90,15 @@
           "name": "How is DESIGN:OS Generative UI installed?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Clone the repository from GitHub and follow the Quickstart instructions, or install via your preferred package manager if distributed."
+            "text": "Follow the README. In Claude Code, add the marketplace jangtrinh/design-os-generative-ui and install the plugin. Or clone https://github.com/jangtrinh/design-os-generative-ui and run python3 scripts/self_check.py. package.json defines npm run test:all, npm run test:demo, and npm run dev:playground. The README also names npm test, and that script name is not in package.json."
           }
         },
         {
           "@type": "Question",
-          "name": "How does it compare with alternatives?",
+          "name": "How does DESIGN:OS Generative UI work with coding agents?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "DESIGN:OS Generative UI prioritizes zero-dependency execution, deterministic results, and local privacy over bloated closed-source platforms."
+            "text": "The README installs the same skill for Claude Code, Codex, Gemini CLI, Antigravity, OpenCode, Cursor, and Windsurf. The skill routes a prompt to skills/design-os-generative-ui/SKILL.md, then loads docs/cookbook.md or the doctor command only when needed. Use it for streamed interactive widgets. The README says not to use it for static marketing pages, native SwiftUI apps, or server-side batch PDFs."
           }
         },
         {
@@ -66,7 +106,7 @@
           "name": "Does it send telemetry or require cloud services?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "No. DESIGN:OS Generative UI operates strictly on your local machine. No external tracking, no cloud lock-in, no telemetry."
+            "text": "PRIVACY.md states that the skill, scripts, and plugin manifests send no telemetry. DesignOSComposer calls a local endpoint at 127.0.0.1:8000. A cloud adapter runs only if TYPESAFE_API_KEY is set and localOnly is off. Otherwise it uses the deterministic engine in the repository."
           }
         },
         {
@@ -74,7 +114,7 @@
           "name": "What license is DESIGN:OS Generative UI released under?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "DESIGN:OS Generative UI is source-available under the PolyForm Shield License 1.0.0: free to use and modify, including for commercial work, but you may not resell it or offer a product that competes with it."
+            "text": "DESIGN:OS Generative UI is source-available (PolyForm Shield) 1.0.0: free to use and modify, including for commercial work, but you may not resell it or offer a product that competes with it."
           }
         }
       ]
@@ -95,6 +135,7 @@
       <a class="ds-tab" href="#loop">Loop</a>
       <a class="ds-tab" href="#faq">FAQ</a>
       <a class="ds-tab" href="#ecosystem">Ecosystem</a>
+      <a class="ds-tab" href="vi/" hreflang="vi" lang="vi">Tiếng Việt</a>
       <a class="ds-tab" href="https://github.com/jangtrinh/design-os-generative-ui"><svg class="ph" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M208.31,75.68A59.78,59.78,0,0,0,202.93,28,8,8,0,0,0,196,24a59.75,59.75,0,0,0-48,24H124A59.75,59.75,0,0,0,76,24a8,8,0,0,0-6.93,4,59.78,59.78,0,0,0-5.38,47.68A58.14,58.14,0,0,0,56,104v8a56.06,56.06,0,0,0,48.44,55.47A39.8,39.8,0,0,0,96,192v8H72a24,24,0,0,1-24-24A40,40,0,0,0,8,136a8,8,0,0,0,0,16,24,24,0,0,1,24,24,40,40,0,0,0,40,40H96v16a8,8,0,0,0,16,0V192a24,24,0,0,1,48,0v40a8,8,0,0,0,16,0V192a39.8,39.8,0,0,0-8.44-24.53A56.06,56.06,0,0,0,216,112v-8A58.14,58.14,0,0,0,208.31,75.68ZM200,112a40,40,0,0,1-40,40H112a40,40,0,0,1-40-40v-8a41.74,41.74,0,0,1,6.9-22.48A8,8,0,0,0,80,73.83a43.81,43.81,0,0,1,.79-33.58,43.88,43.88,0,0,1,32.32,20.06A8,8,0,0,0,119.82,64h32.35a8,8,0,0,0,6.74-3.69,43.87,43.87,0,0,1,32.32-20.06A43.81,43.81,0,0,1,192,73.83a8.09,8.09,0,0,0,1,7.65A41.72,41.72,0,0,1,200,104Z"/></svg>GitHub <svg class="ph" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M200,64V168a8,8,0,0,1-16,0V83.31L69.66,197.66a8,8,0,0,1-11.32-11.32L172.69,72H88a8,8,0,0,1,0-16H192A8,8,0,0,1,200,64Z"/></svg></a>
     </div>
   </nav>
@@ -103,13 +144,13 @@
     <!-- 1. HERO SECTION -->
     <section aria-labelledby="title">
       <p class="ds-heading eyebrow" data-level="3">DESIGN:OS · Runtime · DESIGN:OS Generative UI</p>
-      <h1 id="title" class="ds-heading" data-level="1">Stream-first interactive visual runtime for AI agents — 60fps morphdom, WebGL, and zero-flicker DOM reconciliation.</h1>
-      <p class="lede">Source-available generative UI runtime and guidelines for Claude Artifacts, ChatGPT Canvas, and Gemini: streaming HTML sanitizer, morphdom diffing, Chart.js, KaTeX, Mermaid, and Three.js.</p>
+      <h1 id="title" class="ds-heading" data-level="1">DESIGN:OS Generative UI: Stream-first interactive visual runtime for AI agents</h1>
+      <p class="lede">DESIGN:OS Generative UI is free and source-available (PolyForm Shield). It is a generative UI runtime and a set of guidelines for Claude Artifacts, ChatGPT Canvas, and Gemini. The README describes a streaming HTML sanitizer, morphdom diffing, and Chart.js, KaTeX, Mermaid, and Three.js.</p>
       
       <!-- Badges row: height 28px only, width auto -->
       <p class="badges">
         <a href="https://github.com/jangtrinh/design-os-generative-ui"><img src="https://img.shields.io/badge/runtime-60fps--morphdom-202020?style=for-the-badge" alt="Runtime: 60fps morphdom" height="28" onerror="this.onerror=null;this.hidden=true"></a>
-        <a href="https://github.com/jangtrinh/design-os-generative-ui"><img src="https://img.shields.io/badge/routing-%3C50ms--system--1-202020?style=for-the-badge" alt="Routing: <50ms System 1" height="28" onerror="this.onerror=null;this.hidden=true"></a>
+        <img src="https://img.shields.io/badge/price-free-202020?style=for-the-badge" alt="Price: free" height="28" onerror="this.onerror=null;this.hidden=true">
         <a href="https://github.com/jangtrinh/design-os-generative-ui"><img src="https://img.shields.io/badge/license-PolyForm_Shield_1.0.0-202020?style=for-the-badge" alt="License: PolyForm Shield 1.0.0" height="28" onerror="this.onerror=null;this.hidden=true"></a>
         <img src="https://img.shields.io/badge/architecture-local--first-202020?style=for-the-badge" alt="Local First" height="28" onerror="this.onerror=null;this.hidden=true">
         <img src="https://img.shields.io/badge/telemetry-zero-202020?style=for-the-badge" alt="Zero Telemetry" height="28" onerror="this.onerror=null;this.hidden=true">
@@ -123,7 +164,7 @@
       <!-- Real Capture Stage: uncropped, full-width, no drawn browser chrome -->
       <figure class="ds-card branch-page-media">
         <div class="ds-card-stage capture-stage">
-          <img src="images/cover.png" width="800" height="450" alt="DESIGN:OS Generative UI interface and workflow overview" loading="eager" onerror="this.onerror=null;this.closest('figure').hidden=true">
+          <img src="images/cover.png" width="800" height="450" alt="Axonometric line drawing of a control panel, the DESIGN:OS Generative UI cover" loading="eager" onerror="this.onerror=null;this.closest('figure').hidden=true">
         </div>
         <figcaption class="case-plate-caption">
           <p>DESIGN:OS Generative UI in operation: deterministic execution with verified output contracts.</p>
@@ -134,27 +175,27 @@
 
     <!-- 2. FACTS REGISTER -->
     <section data-pace="tight" aria-labelledby="facts-h">
-      <h2 id="facts-h" class="ds-heading" data-level="3">What it is</h2>
+      <h2 id="facts-h" class="ds-heading" data-level="3">What is DESIGN:OS Generative UI?</h2>
       <dl class="facts">
         <div><dt><svg class="ph" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M208.31,75.68A59.78,59.78,0,0,0,202.93,28,8,8,0,0,0,196,24a59.75,59.75,0,0,0-48,24H124A59.75,59.75,0,0,0,76,24a8,8,0,0,0-6.93,4,59.78,59.78,0,0,0-5.38,47.68A58.14,58.14,0,0,0,56,104v8a56.06,56.06,0,0,0,48.44,55.47A39.8,39.8,0,0,0,96,192v8H72a24,24,0,0,1-24-24A40,40,0,0,0,8,136a8,8,0,0,0,0,16,24,24,0,0,1,24,24,40,40,0,0,0,40,40H96v16a8,8,0,0,0,16,0V192a24,24,0,0,1,48,0v40a8,8,0,0,0,16,0V192a39.8,39.8,0,0,0-8.44-24.53A56.06,56.06,0,0,0,216,112v-8A58.14,58.14,0,0,0,208.31,75.68ZM200,112a40,40,0,0,1-40,40H112a40,40,0,0,1-40-40v-8a41.74,41.74,0,0,1,6.9-22.48A8,8,0,0,0,80,73.83a43.81,43.81,0,0,1,.79-33.58,43.88,43.88,0,0,1,32.32,20.06A8,8,0,0,0,119.82,64h32.35a8,8,0,0,0,6.74-3.69,43.87,43.87,0,0,1,32.32-20.06A43.81,43.81,0,0,1,192,73.83a8.09,8.09,0,0,0,1,7.65A41.72,41.72,0,0,1,200,104Z"/></svg>Repository</dt><dd><a href="https://github.com/jangtrinh/design-os-generative-ui">jangtrinh/<wbr>design-os-generative-ui</a></dd></div>
         <div><dt><svg class="ph" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M223.68,66.15,135.68,18h0a15.88,15.88,0,0,0-15.36,0l-88,48.17a16,16,0,0,0-8.32,14v95.64a16,16,0,0,0,8.32,14l88,48.17a15.88,15.88,0,0,0,15.36,0l88-48.17a16,16,0,0,0,8.32-14V80.18A16,16,0,0,0,223.68,66.15ZM128,32h0l80.34,44L128,120,47.66,76ZM40,90l80,43.78v85.79L40,175.82Zm96,129.57V133.82L216,90v85.78Z"/></svg>Requires</dt><dd>Standard Toolchain<small>Zero native dependencies</small></dd></div>
         <div><dt><svg class="ph" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M216,40H40A16,16,0,0,0,24,56V200a16,16,0,0,0,16,16H216a16,16,0,0,0,16-16V56A16,16,0,0,0,216,40Zm0,160H40V56H216V200ZM80,84A12,12,0,1,1,68,72,12,12,0,0,1,80,84Zm40,0a12,12,0,1,1-12-12A12,12,0,0,1,120,84Z"/></svg>Interface</dt><dd>CLI &amp; Library API<small>Deterministic output</small></dd></div>
         <div><dt><svg class="ph" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M237.66,18.34a8,8,0,0,0-11.32,0l-52.4,52.41-5.37-5.38a32.05,32.05,0,0,0-45.26,0L100,88.69l-6.34-6.35A8,8,0,0,0,82.34,93.66L88.69,100,65.37,123.31a32,32,0,0,0,0,45.26l5.38,5.37-52.41,52.4a8,8,0,0,0,11.32,11.32l52.4-52.41,5.37,5.38a32,32,0,0,0,45.26,0L156,167.31l6.34,6.35a8,8,0,0,0,11.32-11.32L167.31,156l23.32-23.31a32,32,0,0,0,0-45.26l-5.38-5.37,52.41-52.4A8,8,0,0,0,237.66,18.34Zm-116.29,161a16,16,0,0,1-22.62,0L76.69,157.25a16,16,0,0,1,0-22.62L100,111.31,144.69,156Zm57.94-57.94L156,144.69,111.31,100l23.32-23.31a16,16,0,0,1,22.62,0l22.06,22A16,16,0,0,1,179.31,121.37ZM88.57,35A8,8,0,0,1,103.43,29l8,20A8,8,0,0,1,96.57,55ZM24.57,93A8,8,0,0,1,35,88.57l20,8A8,8,0,0,1,49,111.43l-20-8A8,8,0,0,1,24.57,93ZM231.43,163a8,8,0,0,1-10.4,4.46l-20-8A8,8,0,1,1,207,144.57l20,8A8,8,0,0,1,231.43,163Zm-64,58.06A8,8,0,0,1,152.57,227l-8-20A8,8,0,0,1,159.43,201Z"/></svg>Telemetry</dt><dd>Zero Tracking<small>No phone-home</small></dd></div>
-        <div><dt><svg class="ph" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M200,48H136V16a8,8,0,0,0-16,0V48H56A32,32,0,0,0,24,80V192a32,32,0,0,0,32,32H200a32,32,0,0,0,32-32V80A32,32,0,0,0,200,48Zm16,144a16,16,0,0,1-16,16H56a16,16,0,0,1-16-16V80A16,16,0,0,1,56,64H200a16,16,0,0,1,16,16Zm-52-56H92a28,28,0,0,0,0,56h72a28,28,0,0,0,0-56Zm-24,16v24H116V152ZM80,164a12,12,0,0,1,12-12h8v24H92A12,12,0,0,1,80,164Zm84,12h-8V152h8a12,12,0,0,1,0,24ZM72,108a12,12,0,1,1,12,12A12,12,0,0,1,72,108Zm88,0a12,12,0,1,1,12,12A12,12,0,0,1,160,108Z"/></svg>Environment</dt><dd>Local-First<small>Works completely offline</small></dd></div>
+        <div><dt><svg class="ph" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M200,48H136V16a8,8,0,0,0-16,0V48H56A32,32,0,0,0,24,80V192a32,32,0,0,0,32,32H200a32,32,0,0,0,32-32V80A32,32,0,0,0,200,48Zm16,144a16,16,0,0,1-16,16H56a16,16,0,0,1-16-16V80A16,16,0,0,1,56,64H200a16,16,0,0,1,16,16Zm-52-56H92a28,28,0,0,0,0,56h72a28,28,0,0,0,0-56Zm-24,16v24H116V152ZM80,164a12,12,0,0,1,12-12h8v24H92A12,12,0,0,1,80,164Zm84,12h-8V152h8a12,12,0,0,1,0,24ZM72,108a12,12,0,1,1,12,12A12,12,0,0,1,72,108Zm88,0a12,12,0,1,1,12,12A12,12,0,0,1,160,108Z"/></svg>Environment</dt><dd>Local-First<small>Local by default</small></dd></div>
         <div><dt><svg class="ph" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M239.43,133l-32-80h0a8,8,0,0,0-9.16-4.84L136,62V40a8,8,0,0,0-16,0V65.58L54.26,80.19A8,8,0,0,0,48.57,85h0v.06L16.57,165a7.92,7.92,0,0,0-.57,3c0,23.31,24.54,32,40,32s40-8.69,40-32a7.92,7.92,0,0,0-.57-3L66.92,93.77,120,82V208H104a8,8,0,0,0,0,16h48a8,8,0,0,0,0-16H136V78.42L187,67.1,160.57,133a7.92,7.92,0,0,0-.57,3c0,23.31,24.54,32,40,32s40-8.69,40-32A7.92,7.92,0,0,0,239.43,133ZM56,184c-7.53,0-22.76-3.61-23.93-14.64L56,109.54l23.93,59.82C78.76,180.39,63.53,184,56,184Zm144-32c-7.53,0-22.76-3.61-23.93-14.64L200,77.54l23.93,59.82C222.76,148.39,207.53,152,200,152Z"/></svg>License</dt><dd>PolyForm Shield 1.0.0</dd></div>
       </dl>
     </section>
 
     <!-- 3. HONEST COMPARISON SECTION -->
     <section id="why" data-pace="chapter" aria-labelledby="why-h">
-      <h2 id="why-h" class="ds-heading" data-level="2">Why DESIGN:OS Generative UI, compared with alternatives</h2>
-      <p>What this project does that alternative approaches do not, or do differently. Our advantages first, followed by the honest trade-offs.</p>
+      <h2 id="why-h" class="ds-heading" data-level="2">How does DESIGN:OS Generative UI work with coding agents?</h2>
+      <p>How the runtime routes an intent, checks a Zod catalog, and sends actions back to Claude, ChatGPT, and Gemini.</p>
       
       <div class="register">
         <div class="register-row">
           <svg class="ph" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true" data-size="20"><path d="M230.33,141.06a24.43,24.43,0,0,0-21.24-4.23l-41.84,9.62A28,28,0,0,0,140,112H89.94a31.82,31.82,0,0,0-22.63,9.37L44.69,144H16A16,16,0,0,0,0,160v40a16,16,0,0,0,16,16H120a7.93,7.93,0,0,0,1.94-.24l64-16a6.94,6.94,0,0,0,1.19-.4L226,182.82l.44-.2a24.6,24.6,0,0,0,3.93-41.56ZM16,160H40v40H16Zm203.43,8.21-38,16.18L119,200H56V155.31l22.63-22.62A15.86,15.86,0,0,1,89.94,128H140a12,12,0,0,1,0,24H112a8,8,0,0,0,0,16h32a8.32,8.32,0,0,0,1.79-.2l67-15.41.31-.08a8.6,8.6,0,0,1,6.3,15.9ZM164,96a36,36,0,0,0,5.9-.48,36,36,0,1,0,28.22-47A36,36,0,1,0,164,96Zm60-12a20,20,0,1,1-20-20A20,20,0,0,1,224,84ZM164,40a20,20,0,0,1,19.25,14.61,36,36,0,0,0-15,24.93A20.42,20.42,0,0,1,164,80a20,20,0,0,1,0-40Z"/></svg>
-          <h3>Sub-50ms System 1 routing &amp; 60fps morphdom</h3>
-          <p>Powered by <code>createStreamRenderer</code> and <code>DesignOSComposer</code>: 6.53ms P50 local Apple Silicon decision latency and zero-flicker DOM reconciliation.</p>
+          <h3>60fps morphdom and System 1 routing</h3>
+          <p>The README describes <code>createStreamRenderer</code> for 60fps morphdom reconciliation. The published TypeScript entry exports <code>DesignOSComposer</code>, which routes a prompt through a local endpoint, an optional cloud adapter, or a deterministic fallback.</p>
         </div>
         <div class="register-row">
           <svg class="ph" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true" data-size="20"><path d="M224,128a8,8,0,0,1-8,8H104a8,8,0,0,1,0-16H216A8,8,0,0,1,224,128ZM104,72H216a8,8,0,0,0,0-16H104a8,8,0,0,0,0,16ZM216,184H104a8,8,0,0,0,0,16H216a8,8,0,0,0,0-16ZM43.58,55.16,48,52.94V104a8,8,0,0,0,16,0V40a8,8,0,0,0-11.58-7.16l-16,8a8,8,0,0,0,7.16,14.32ZM79.77,156.72a23.73,23.73,0,0,0-9.6-15.95,24.86,24.86,0,0,0-34.11,4.7,23.63,23.63,0,0,0-3.57,6.46,8,8,0,1,0,15,5.47,7.84,7.84,0,0,1,1.18-2.13,8.76,8.76,0,0,1,12-1.59A7.91,7.91,0,0,1,63.93,159a7.64,7.64,0,0,1-1.57,5.78,1,1,0,0,0-.08.11L33.59,203.21A8,8,0,0,0,40,216H72a8,8,0,0,0,0-16H56l19.08-25.53A23.47,23.47,0,0,0,79.77,156.72Z"/></svg>
@@ -175,22 +216,25 @@
 
       <!-- Honest aside: where competitors or alternatives win -->
       <div class="aside">
-        <p><strong>Where unconstrained LLM code generators win, and it is not close:</strong> Tools like v0.dev and Bolt.new generate arbitrary one-off marketing pages and full-stack Next.js repositories from scratch. Choose DESIGN:OS Generative UI when you need sub-50ms deterministic runtime widgets, zero-flicker morphdom streaming, and strict schema safety.</p>
+        <p><strong>Limits named in the README:</strong> skip DESIGN:OS Generative UI for static marketing pages that an agent does not stream (see design-os-github-page), native SwiftUI apps (see design-os-apple), and server-side batch PDFs (see design-os-origami).</p>
       </div>
     </section>
 
     <!-- 4. QUICKSTART & INSTALLATION -->
     <section id="install" data-pace="chapter" aria-labelledby="install-h">
-      <h2 id="install-h" class="ds-heading" data-level="2">Install once</h2>
-      <p>Install the package via pnpm or npm to embed <code>DesignOSComposer</code>, <code>DesignOSRenderer</code>, <code>createStreamRenderer</code>, and <code>DesignOSBridge</code> in your app.</p>
-<pre class="ds-code"><code>pnpm add github:jangtrinh/design-os-generative-ui
-# or via npm:
-npm install github:jangtrinh/design-os-generative-ui</code></pre>
+      <h2 id="install-h" class="ds-heading" data-level="2">How do I install DESIGN:OS Generative UI?</h2>
+      <p>DESIGN:OS Generative UI is free. The README documents a Claude Code plugin, or a git clone for Codex, Gemini CLI, Antigravity, OpenCode, Cursor, and Windsurf. <code>package.json</code> defines <code>npm run test:all</code>, <code>npm run test:demo</code>, and <code>npm run dev:playground</code>. The README also names <code>npm test</code>, and that script name is not in <code>package.json</code>.</p>
+<pre class="ds-code"><code>git clone https://github.com/jangtrinh/design-os-generative-ui.git
+cd design-os-generative-ui
+python3 scripts/self_check.py</code></pre>
+      <p>In Claude Code, the README uses these two commands:</p>
+<pre class="ds-code"><code>/plugin marketplace add jangtrinh/design-os-generative-ui
+/plugin install design-os-generative-ui@design-os-generative-ui</code></pre>
     </section>
 
     <!-- 5. FIRST SAFE USE -->
     <section data-pace="tight" aria-labelledby="first-h">
-      <h2 id="first-h" class="ds-heading" data-level="3">First safe use</h2>
+      <h2 id="first-h" class="ds-heading" data-level="3">How do I try DESIGN:OS Generative UI?</h2>
       <ol class="steps">
         <li>Run the 15-test Agentic Era verification suite (Local-Only, Action Contracts, Swarm Mission Control).
 <pre class="ds-code"><code>npx tsx tests/test-agentic-upgrade.ts</code></pre></li>
@@ -204,11 +248,11 @@ npm install github:jangtrinh/design-os-generative-ui</code></pre>
 
     <!-- 6. PRACTICAL LOOP -->
     <section id="loop" aria-labelledby="loop-h">
-      <h2 id="loop-h" class="ds-heading" data-level="2">A practical loop</h2>
+      <h2 id="loop-h" class="ds-heading" data-level="2">How does the DESIGN:OS Generative UI loop work?</h2>
       <div class="register">
         <div class="register-row" data-icon="none">
           <h3><code>DesignOSComposer</code></h3>
-          <p>Routes natural-language intents through the local Laya-MLX edge (~6.5ms) or cloud cascade into a Zod-validated <code>UISpec</code>.</p>
+          <p>Routes a prompt through <code>DesignOSComposer</code>: a local endpoint at 127.0.0.1:8000, a cloud adapter only when <code>TYPESAFE_API_KEY</code> is set and <code>localOnly</code> is off, or the deterministic fallback. The result is a Zod-validated <code>UISpec</code>.</p>
         </div>
         <div class="register-row" data-icon="none">
           <h3><code>createStreamRenderer</code></h3>
@@ -227,32 +271,36 @@ npm install github:jangtrinh/design-os-generative-ui</code></pre>
 
     <!-- 7. FAQ SECTION (1:1 with JSON-LD FAQPage for AEO) -->
     <section id="faq" class="faq" data-pace="chapter" aria-labelledby="faq-h">
-      <h2 id="faq-h" class="ds-heading" data-level="2">Frequently asked questions</h2>
+      <h2 id="faq-h" class="ds-heading" data-level="2">Is DESIGN:OS Generative UI free?</h2>
+      <details open>
+        <summary>Is DESIGN:OS Generative UI free? <svg class="ph" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M213.66,101.66l-80,80a8,8,0,0,1-11.32,0l-80-80A8,8,0,0,1,53.66,90.34L128,164.69l74.34-74.35a8,8,0,0,1,11.32,11.32Z"/></svg></summary>
+        <p>Yes. DESIGN:OS Generative UI is free. Nothing is sold. It is source-available (PolyForm Shield): free to use and modify, including for commercial work, but you may not resell it or offer a product that competes with it.</p>
+      </details>
       <details>
         <summary>What is DESIGN:OS Generative UI? <svg class="ph" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M213.66,101.66l-80,80a8,8,0,0,1-11.32,0l-80-80A8,8,0,0,1,53.66,90.34L128,164.69l74.34-74.35a8,8,0,0,1,11.32,11.32Z"/></svg></summary>
-        <p>DESIGN:OS Generative UI is a source-available tool designed for developers and engineering teams. Source-available generative UI runtime and guidelines for Claude Artifacts, ChatGPT Canvas, and Gemini: streaming HTML sanitizer, morphdom diffing, Chart.js, KaTeX, Mermaid, and Three.js.</p>
+        <p>DESIGN:OS Generative UI is a free, source-available (PolyForm Shield) generative UI runtime and set of guidelines for Claude Artifacts, ChatGPT Canvas, and Gemini. The README describes a streaming HTML sanitizer, morphdom diffing, and guidelines for Chart.js, KaTeX, Mermaid, and Three.js.</p>
       </details>
       <details>
         <summary>How is DESIGN:OS Generative UI installed? <svg class="ph" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M213.66,101.66l-80,80a8,8,0,0,1-11.32,0l-80-80A8,8,0,0,1,53.66,90.34L128,164.69l74.34-74.35a8,8,0,0,1,11.32,11.32Z"/></svg></summary>
-        <p>Clone the repository from GitHub and follow the Quickstart instructions, or install via your preferred package manager if distributed.</p>
+        <p>Follow the README. In Claude Code, add the marketplace jangtrinh/design-os-generative-ui and install the plugin. Or clone https://github.com/jangtrinh/design-os-generative-ui and run python3 scripts/self_check.py. package.json defines npm run test:all, npm run test:demo, and npm run dev:playground. The README also names npm test, and that script name is not in package.json.</p>
       </details>
       <details>
-        <summary>How does it compare with alternatives? <svg class="ph" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M213.66,101.66l-80,80a8,8,0,0,1-11.32,0l-80-80A8,8,0,0,1,53.66,90.34L128,164.69l74.34-74.35a8,8,0,0,1,11.32,11.32Z"/></svg></summary>
-        <p>DESIGN:OS Generative UI prioritizes zero-dependency execution, deterministic results, and local privacy over bloated closed-source platforms.</p>
+        <summary>How does DESIGN:OS Generative UI work with coding agents? <svg class="ph" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M213.66,101.66l-80,80a8,8,0,0,1-11.32,0l-80-80A8,8,0,0,1,53.66,90.34L128,164.69l74.34-74.35a8,8,0,0,1,11.32,11.32Z"/></svg></summary>
+        <p>The README installs the same skill for Claude Code, Codex, Gemini CLI, Antigravity, OpenCode, Cursor, and Windsurf. The skill routes a prompt to skills/design-os-generative-ui/SKILL.md, then loads docs/cookbook.md or the doctor command only when needed. Use it for streamed interactive widgets. The README says not to use it for static marketing pages, native SwiftUI apps, or server-side batch PDFs.</p>
       </details>
       <details>
         <summary>Does it send telemetry or require cloud services? <svg class="ph" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M213.66,101.66l-80,80a8,8,0,0,1-11.32,0l-80-80A8,8,0,0,1,53.66,90.34L128,164.69l74.34-74.35a8,8,0,0,1,11.32,11.32Z"/></svg></summary>
-        <p>No. DESIGN:OS Generative UI operates strictly on your local machine. No external tracking, no cloud lock-in, no telemetry.</p>
+        <p>PRIVACY.md states that the skill, scripts, and plugin manifests send no telemetry. DesignOSComposer calls a local endpoint at 127.0.0.1:8000. A cloud adapter runs only if TYPESAFE_API_KEY is set and localOnly is off. Otherwise it uses the deterministic engine in the repository.</p>
       </details>
       <details>
         <summary>What license is DESIGN:OS Generative UI released under? <svg class="ph" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M213.66,101.66l-80,80a8,8,0,0,1-11.32,0l-80-80A8,8,0,0,1,53.66,90.34L128,164.69l74.34-74.35a8,8,0,0,1,11.32,11.32Z"/></svg></summary>
-        <p>DESIGN:OS Generative UI is source-available under the PolyForm Shield License 1.0.0: free to use and modify, including for commercial work, but you may not resell it or offer a product that competes with it.</p>
+        <p>DESIGN:OS Generative UI is source-available (PolyForm Shield) 1.0.0: free to use and modify, including for commercial work, but you may not resell it or offer a product that competes with it.</p>
       </details>
     </section>
 
     <!-- 8. ECOSYSTEM & RELATED PROJECTS (Cross-sale section for builders) -->
     <section id="ecosystem" class="ecosystem" data-pace="chapter" aria-labelledby="ecosystem-h">
-      <h2 id="ecosystem-h" class="ds-heading" data-level="3">Ecosystem &amp; Related Projects</h2>
+      <h2 id="ecosystem-h" class="ds-heading" data-level="3">Which DESIGN:OS projects sit beside it?</h2>
       <p class="lede" style="margin-bottom:var(--s-6);color:var(--c-gray-1000)">Explore complementary developer tools and companion repositories designed to work together.</p>
       <div class="link-list">
         <a class="ds-icon-row" href="https://jangtrinh.github.io/design-os/">
@@ -338,7 +386,7 @@ npm install github:jangtrinh/design-os-generative-ui</code></pre>
 
     <!-- 9. READ NEXT -->
     <section aria-labelledby="read-h">
-      <h2 id="read-h" class="ds-heading" data-level="3">Read next</h2>
+      <h2 id="read-h" class="ds-heading" data-level="3">Where is the DESIGN:OS Generative UI README?</h2>
       <div class="link-list">
         <a class="ds-icon-row" href="https://github.com/jangtrinh/design-os-generative-ui#readme">
           <svg class="ph" data-lead="true" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M208.31,75.68A59.78,59.78,0,0,0,202.93,28,8,8,0,0,0,196,24a59.75,59.75,0,0,0-48,24H124A59.75,59.75,0,0,0,76,24a8,8,0,0,0-6.93,4,59.78,59.78,0,0,0-5.38,47.68A58.14,58.14,0,0,0,56,104v8a56.06,56.06,0,0,0,48.44,55.47A39.8,39.8,0,0,0,96,192v8H72a24,24,0,0,1-24-24A40,40,0,0,0,8,136a8,8,0,0,0,0,16,24,24,0,0,1,24,24,40,40,0,0,0,40,40H96v16a8,8,0,0,0,16,0V192a24,24,0,0,1,48,0v40a8,8,0,0,0,16,0V192a39.8,39.8,0,0,0-8.44-24.53A56.06,56.06,0,0,0,216,112v-8A58.14,58.14,0,0,0,208.31,75.68ZM200,112a40,40,0,0,1-40,40H112a40,40,0,0,1-40-40v-8a41.74,41.74,0,0,1,6.9-22.48A8,8,0,0,0,80,73.83a43.81,43.81,0,0,1,.79-33.58,43.88,43.88,0,0,1,32.32,20.06A8,8,0,0,0,119.82,64h32.35a8,8,0,0,0,6.74-3.69,43.87,43.87,0,0,1,32.32-20.06A43.81,43.81,0,0,1,192,73.83a8.09,8.09,0,0,0,1,7.65A41.72,41.72,0,0,1,200,104Z"/></svg>
@@ -361,6 +409,7 @@ npm install github:jangtrinh/design-os-generative-ui</code></pre>
     <div class="ds-shell-footer-inner">
       <a class="wordmark" href="https://jangtrinh.github.io/design-os/">DESIGN:OS</a>
       <nav class="ds-shell-footer-nav" aria-label="Footer">
+        <a class="ds-tab" href="vi/" hreflang="vi" lang="vi">Tiếng Việt</a>
         <a class="ds-tab" href="https://github.com/jangtrinh/design-os-generative-ui"><svg class="ph" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M208.31,75.68A59.78,59.78,0,0,0,202.93,28,8,8,0,0,0,196,24a59.75,59.75,0,0,0-48,24H124A59.75,59.75,0,0,0,76,24a8,8,0,0,0-6.93,4,59.78,59.78,0,0,0-5.38,47.68A58.14,58.14,0,0,0,56,104v8a56.06,56.06,0,0,0,48.44,55.47A39.8,39.8,0,0,0,96,192v8H72a24,24,0,0,1-24-24A40,40,0,0,0,8,136a8,8,0,0,0,0,16,24,24,0,0,1,24,24,40,40,0,0,0,40,40H96v16a8,8,0,0,0,16,0V192a24,24,0,0,1,48,0v40a8,8,0,0,0,16,0V192a39.8,39.8,0,0,0-8.44-24.53A56.06,56.06,0,0,0,216,112v-8A58.14,58.14,0,0,0,208.31,75.68ZM200,112a40,40,0,0,1-40,40H112a40,40,0,0,1-40-40v-8a41.74,41.74,0,0,1,6.9-22.48A8,8,0,0,0,80,73.83a43.81,43.81,0,0,1,.79-33.58,43.88,43.88,0,0,1,32.32,20.06A8,8,0,0,0,119.82,64h32.35a8,8,0,0,0,6.74-3.69,43.87,43.87,0,0,1,32.32-20.06A43.81,43.81,0,0,1,192,73.83a8.09,8.09,0,0,0,1,7.65A41.72,41.72,0,0,1,200,104Z"/></svg>GitHub</a>
         <a class="ds-tab" href="https://github.com/jangtrinh/design-os-generative-ui/blob/main/LICENSE">PolyForm Shield</a>
         <a class="ds-tab" href="https://www.jang.work/?utm_source=github&utm_medium=pages&utm_campaign=design-os-generative-ui">jang.work</a>
