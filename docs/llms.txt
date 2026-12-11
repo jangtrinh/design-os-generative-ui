@@ -7,6 +7,7 @@ Stream-first interactive visual runtime for AI agents — 60fps morphdom, WebGL,
 ## Documentation
 
 - [Overview](https://jangtrinh.github.io/design-os-generative-ui/): Main project overview, features, and evidence.
+- [Tiếng Việt](https://jangtrinh.github.io/design-os-generative-ui/vi/): Vietnamese page on what DESIGN:OS Generative UI is, how to install it, and its limits.
 - [Repository](https://github.com/jangtrinh/design-os-generative-ui): GitHub repository, source code, and release tags.
 
 ## Core Features & Architecture

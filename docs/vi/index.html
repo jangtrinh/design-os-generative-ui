@@ -1,0 +1,477 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DESIGN:OS Generative UI là gì? Runtime miễn phí</title>
+<meta name="description" content="DESIGN:OS Generative UI miễn phí, source-available (PolyForm Shield). Runtime và hướng dẫn cho Claude Artifacts, ChatGPT Canvas và Gemini.">
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+<link rel="canonical" href="https://jangtrinh.github.io/design-os-generative-ui/vi/">
+<link rel="alternate" hreflang="vi" href="https://jangtrinh.github.io/design-os-generative-ui/vi/">
+<link rel="alternate" hreflang="en" href="https://jangtrinh.github.io/design-os-generative-ui/">
+<link rel="alternate" hreflang="x-default" href="https://jangtrinh.github.io/design-os-generative-ui/">
+<link rel="alternate" type="text/plain" href="https://jangtrinh.github.io/design-os-generative-ui/llms.txt" title="LLM documentation">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="vi_VN">
+<meta property="og:locale:alternate" content="en_US">
+<meta property="og:title" content="DESIGN:OS Generative UI là gì? Runtime miễn phí">
+<meta property="og:description" content="DESIGN:OS Generative UI miễn phí, source-available (PolyForm Shield). Runtime và hướng dẫn cho Claude Artifacts, ChatGPT Canvas và Gemini.">
+<meta property="og:url" content="https://jangtrinh.github.io/design-os-generative-ui/vi/">
+<meta property="og:image" content="https://jangtrinh.github.io/design-os-generative-ui/images/cover.png">
+<meta property="og:image:alt" content="Bản vẽ axonometric một bảng điều khiển, ảnh bìa DESIGN:OS Generative UI">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="DESIGN:OS Generative UI là gì? Runtime miễn phí">
+<meta name="twitter:description" content="DESIGN:OS Generative UI miễn phí, source-available (PolyForm Shield). Runtime và hướng dẫn cho Claude Artifacts, ChatGPT Canvas và Gemini.">
+<meta name="twitter:image" content="https://jangtrinh.github.io/design-os-generative-ui/images/cover.png">
+<meta name="twitter:image:alt" content="Bản vẽ axonometric một bảng điều khiển, ảnh bìa DESIGN:OS Generative UI">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400..700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "SoftwareSourceCode",
+      "name": "DESIGN:OS Generative UI",
+      "description": "DESIGN:OS Generative UI miễn phí, source-available (PolyForm Shield). Runtime và hướng dẫn cho Claude Artifacts, ChatGPT Canvas và Gemini.",
+      "url": "https://jangtrinh.github.io/design-os-generative-ui/vi/",
+      "codeRepository": "https://github.com/jangtrinh/design-os-generative-ui",
+      "license": "https://polyformproject.org/licenses/shield/1.0.0",
+      "dateModified": "2026-12-11",
+      "isAccessibleForFree": true,
+      "inLanguage": "vi",
+      "author": { "@type": "Person", "name": "Jang Trinh", "url": "https://github.com/jangtrinh" }
+    },
+    {
+      "@type": "WebPage",
+      "name": "DESIGN:OS Generative UI là gì? Runtime miễn phí",
+      "url": "https://jangtrinh.github.io/design-os-generative-ui/vi/",
+      "inLanguage": "vi",
+      "dateModified": "2026-12-11",
+      "isPartOf": {
+        "@type": "WebSite",
+        "name": "DESIGN:OS Generative UI",
+        "url": "https://jangtrinh.github.io/design-os-generative-ui/"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "DESIGN:OS Generative UI",
+          "item": "https://jangtrinh.github.io/design-os-generative-ui/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Tiếng Việt",
+          "item": "https://jangtrinh.github.io/design-os-generative-ui/vi/"
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "DESIGN:OS Generative UI là gì?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "DESIGN:OS Generative UI là runtime giao diện sinh bởi AI, kèm hướng dẫn cho coding agent. Sản phẩm miễn phí và source-available (PolyForm Shield). README mô tả sanitizer cho HTML đang stream, đối soát morphdom, và hướng dẫn soạn widget với Chart.js, KaTeX, Mermaid và Three.js, dùng trong Claude Artifacts, ChatGPT Canvas, Gemini và webview của agent."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "DESIGN:OS Generative UI có miễn phí không?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Có. DESIGN:OS Generative UI miễn phí. Không có gì được bán. Giấy phép là source-available (PolyForm Shield) 1.0.0: được dùng và sửa, kể cả công việc thương mại, nhưng không được bán lại và không được đưa ra sản phẩm cạnh tranh với nó."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Cài DESIGN:OS Generative UI như thế nào?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Làm theo README. Trong Claude Code, thêm marketplace jangtrinh/design-os-generative-ui rồi cài plugin. Hoặc clone https://github.com/jangtrinh/design-os-generative-ui và chạy python3 scripts/self_check.py. package.json có npm run test:all, npm run test:demo và npm run dev:playground. README còn ghi npm test, nhưng package.json không có script tên test."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "DESIGN:OS Generative UI làm việc với coding agent ra sao?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "README cài cùng một skill cho Claude Code, Codex, Gemini CLI, Antigravity, OpenCode, Cursor và Windsurf. Skill khớp prompt với skills/design-os-generative-ui/SKILL.md, rồi mới nạp docs/cookbook.md hoặc lệnh doctor khi cần. Dùng cho widget tương tác được stream. README nói không dùng cho trang marketing tĩnh, app SwiftUI native, hoặc PDF hàng loạt phía server."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "DESIGN:OS Generative UI có gửi telemetry không?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "PRIVACY.md nói skill, script và plugin manifest không gửi telemetry. DesignOSComposer gọi endpoint cục bộ 127.0.0.1:8000. Adapter đám mây chỉ chạy khi có TYPESAFE_API_KEY và localOnly tắt. Nếu không, bộ máy deterministic trong repository được dùng."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Khi nào không nên dùng DESIGN:OS Generative UI?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "README khuyên không dùng cho landing tĩnh mà agent không stream (xem design-os-github-page), ứng dụng SwiftUI native (xem design-os-apple), và PDF hàng loạt phía server (xem design-os-origami)."
+          }
+        }
+      ]
+    }
+  ]
+}
+</script>
+<link rel="stylesheet" href="../assets/site.css">
+</head>
+<body>
+<a class="ds-skip-link" href="#main">Skip to content</a>
+<div class="ds-shell">
+  <nav class="ds-shell-nav" aria-label="Chính">
+    <a class="wordmark" href="https://jangtrinh.github.io/design-os/">DESIGN:OS</a>
+    <div class="home-nav-links">
+      <a class="ds-tab" href="#la-gi">Là gì</a>
+      <a class="ds-tab" href="#cai-dat">Cài đặt</a>
+      <a class="ds-tab" href="#mien-phi">Miễn phí</a>
+      <a class="ds-tab" href="#faq">FAQ</a>
+      <a class="ds-tab" href="../" hreflang="en" lang="en">English</a>
+      <a class="ds-tab" href="https://github.com/jangtrinh/design-os-generative-ui"><svg class="ph" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M208.31,75.68A59.78,59.78,0,0,0,202.93,28,8,8,0,0,0,196,24a59.75,59.75,0,0,0-48,24H124A59.75,59.75,0,0,0,76,24a8,8,0,0,0-6.93,4,59.78,59.78,0,0,0-5.38,47.68A58.14,58.14,0,0,0,56,104v8a56.06,56.06,0,0,0,48.44,55.47A39.8,39.8,0,0,0,96,192v8H72a24,24,0,0,1-24-24A40,40,0,0,0,8,136a8,8,0,0,0,0,16,24,24,0,0,1,24,24,40,40,0,0,0,40,40H96v16a8,8,0,0,0,16,0V192a24,24,0,0,1,48,0v40a8,8,0,0,0,16,0V192a39.8,39.8,0,0,0-8.44-24.53A56.06,56.06,0,0,0,216,112v-8A58.14,58.14,0,0,0,208.31,75.68ZM200,112a40,40,0,0,1-40,40H112a40,40,0,0,1-40-40v-8a41.74,41.74,0,0,1,6.9-22.48A8,8,0,0,0,80,73.83a43.81,43.81,0,0,1,.79-33.58,43.88,43.88,0,0,1,32.32,20.06A8,8,0,0,0,119.82,64h32.35a8,8,0,0,0,6.74-3.69,43.87,43.87,0,0,1,32.32-20.06A43.81,43.81,0,0,1,192,73.83a8.09,8.09,0,0,0,1,7.65A41.72,41.72,0,0,1,200,104Z"/></svg>GitHub</a>
+    </div>
+  </nav>
+
+  <main id="main" class="ds-shell-main">
+    <section aria-labelledby="title">
+      <p class="ds-heading eyebrow" data-level="3">DESIGN:OS · Runtime · Tiếng Việt · 2026-12-11</p>
+      <h1 id="title" class="ds-heading" data-level="1">DESIGN:OS Generative UI là gì? Runtime giao diện cho AI agent</h1>
+      <p class="lede">DESIGN:OS Generative UI là runtime giao diện sinh bởi AI, miễn phí, source-available (PolyForm Shield). Trang này giải thích sản phẩm làm gì, cài ra sao, và giới hạn nào README cùng mã nguồn đã ghi.</p>
+      <p class="badges">
+        <img src="https://img.shields.io/badge/price-free-202020?style=for-the-badge" alt="Giá: miễn phí" height="28" onerror="this.onerror=null;this.hidden=true">
+        <img src="https://img.shields.io/badge/license-PolyForm_Shield_1.0.0-202020?style=for-the-badge" alt="Giấy phép: PolyForm Shield 1.0.0" height="28" onerror="this.onerror=null;this.hidden=true">
+        <img src="https://img.shields.io/badge/language-Ti%E1%BA%BFng_Vi%E1%BB%87t-202020?style=for-the-badge" alt="Ngôn ngữ: Tiếng Việt" height="28" onerror="this.onerror=null;this.hidden=true">
+      </p>
+      <div class="hero-actions">
+        <a class="ds-btn-pill" data-tone="solid" href="#cai-dat">Cài theo README</a>
+        <a class="text-link" href="../" hreflang="en" lang="en">Đọc bản tiếng Anh</a>
+      </div>
+      <figure class="ds-card branch-page-media">
+        <div class="ds-card-stage capture-stage">
+          <img src="../images/cover.png" width="800" height="450" alt="Bản vẽ axonometric một bảng điều khiển, ảnh bìa DESIGN:OS Generative UI" loading="eager" onerror="this.onerror=null;this.closest('figure').hidden=true">
+        </div>
+        <figcaption class="case-plate-caption">
+          <p>Ảnh bìa trong README: bản vẽ axonometric tỷ lệ 2:1, không phải ảnh chụp màn hình ứng dụng.</p>
+          <cite>docs/images/cover.png</cite>
+        </figcaption>
+      </figure>
+    </section>
+
+    <section id="muc-luc" data-pace="tight" aria-labelledby="toc-h">
+      <h2 id="toc-h" class="ds-heading" data-level="3">Mục lục</h2>
+      <ol class="steps">
+        <li><a href="#la-gi">DESIGN:OS Generative UI là gì?</a></li>
+        <li><a href="#tinh-nang">Những phần README và mã nguồn đang có</a></li>
+        <li><a href="#so-sanh">innerHTML khác đối soát stream ở điểm nào?</a></li>
+        <li><a href="#coding-agent">DESIGN:OS Generative UI làm việc với coding agent ra sao?</a></li>
+        <li><a href="#cai-dat">Cài DESIGN:OS Generative UI như thế nào?</a></li>
+        <li><a href="#thu">Thử DESIGN:OS Generative UI ra sao?</a></li>
+        <li><a href="#mien-phi">DESIGN:OS Generative UI có miễn phí không?</a></li>
+        <li><a href="#hoat-dong">Vòng lặp trong README và trong DesignOSComposer</a></li>
+        <li><a href="#gioi-han">Giới hạn nào cần biết trước khi dùng?</a></li>
+        <li><a href="#faq">Câu hỏi thường gặp</a></li>
+      </ol>
+    </section>
+
+    <section id="la-gi" data-pace="chapter" aria-labelledby="la-gi-h">
+      <h2 id="la-gi-h" class="ds-heading" data-level="2">DESIGN:OS Generative UI là gì?</h2>
+      <p>DESIGN:OS Generative UI (<code>design-os-generative-ui</code>) là một engine trong hệ DESIGN:OS do Jang Trịnh viết. README gọi nó là runtime hình ảnh tương tác theo kiểu stream cho AI agent: đối soát DOM bằng morphdom, sanitizer cho HTML đang stream, và cầu nối widget WebGL hoặc canvas. Skill đi kèm nhằm để agent dựng widget tương tác bên trong Claude Artifacts, ChatGPT Canvas, Gemini, và webview của agent, với mục tiêu không nhấp nháy layout.</p>
+      <p>Sản phẩm miễn phí. Không có bảng giá, không có gói trả phí, không có gì được bán. Giấy phép trong file LICENSE là source-available (PolyForm Shield) 1.0.0. Bạn được dùng và sửa, kể cả khi làm việc có thu phí cho khách. Bạn không được bán lại phần mềm này và không được đưa ra một sản phẩm cạnh tranh với nó. README ghi rõ điều đó. Đây không phải giấy phép MIT.</p>
+      <p>README giải thích vì sao runtime này tồn tại. Gán thẳng <code>innerHTML</code> lên từng mảnh token của một mô hình ngôn ngữ làm giật layout, xóa trạng thái của canvas và ô nhập đang focus, và mở đường cho XSS. Tài liệu mô tả một stream-healer, một sanitizer, và bộ đối soát morphdom ở 60fps, với hai tên <code>createStreamRenderer</code> và <code>DesignOSBridge</code>, để vá tag còn dở, hoãn script cho đến khi stream xong, và gửi hành động của người dùng về lại agent.</p>
+      <p>Kho mã công khai là <a href="https://github.com/jangtrinh/design-os-generative-ui">jangtrinh/design-os-generative-ui</a>. Trang tiếng Anh nằm ở <a href="../">thư mục gốc của GitHub Pages</a>. Bản bạn đang đọc là trang tiếng Việt, cập nhật 2026-12-11, chỉ kể những gì README, <code>docs/</code>, trang tiếng Anh và mã trong <code>src/</code> đã có.</p>
+      <h3 class="ds-heading" data-level="3">Ba thứ README nói sản phẩm tạo ra</h3>
+      <div class="register">
+        <div class="register-row" data-icon="none">
+          <h3>Bộ đối soát DOM khi stream</h3>
+          <p>Render từng mảnh HTML hoặc SVG còn dở ở 60fps. README ghi cổng ra là <code>createStreamRenderer</code> cho ESM và trình duyệt, và cổng kiểm là không giật layout, không mất trạng thái.</p>
+        </div>
+        <div class="register-row" data-icon="none">
+          <h3>Cầu nối hai chiều với agent</h3>
+          <p>Nối nút và trạng thái của widget về cuộc hội thoại của agent. README gọi đây là <code>DesignOSBridge</code>, gồm <code>sendPrompt</code>, đồng bộ trạng thái và thích ứng theme.</p>
+        </div>
+        <div class="register-row" data-icon="none">
+          <h3>Hướng dẫn soạn widget</h3>
+          <p>Dạy agent ghép Chart.js, KaTeX, Mermaid và Three.js. File hướng dẫn là <code>skills/design-os-generative-ui/SKILL.md</code>. Cổng kiểm README nêu là <code>python3 scripts/self_check.py</code>.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="tinh-nang" data-pace="chapter" aria-labelledby="tinh-nang-h">
+      <h2 id="tinh-nang-h" class="ds-heading" data-level="2">Những phần README và mã nguồn đang có</h2>
+      <p>Nên tách hai lớp, vì chúng không trùng tên.</p>
+      <p>Lớp tài liệu, tức README, skill và cookbook, mô tả sanitizer, morphdom 60fps, <code>createStreamRenderer</code>, <code>DesignOSBridge</code>, và các thư viện đồ thị, công thức, sơ đồ, WebGL kể trên. <code>package.json</code> không khai báo morphdom, Chart.js, KaTeX, Mermaid hay Three.js trong <code>dependencies</code>. Đó là hướng dẫn cho agent, chưa phải danh sách gói npm đã cài.</p>
+      <p>Lớp mã TypeScript đang xuất tại <code>src/index.ts</code> gồm <code>DesignOSComposer</code>, <code>DesignOSRenderer</code>, <code>defaultCatalog</code>, <code>listenDesignOSActions</code>, adapter Laya, adapter JEV, và các component React trong catalog. Tìm trong <code>src/</code> không thấy định nghĩa <code>createStreamRenderer</code> hay <code>DesignOSBridge</code>. Phần giới hạn bên dưới nói rõ khoảng trống này.</p>
+      <h3 class="ds-heading" data-level="3">Catalog Zod trong defaultCatalog</h3>
+      <p><code>defaultCatalog</code> đăng ký widget bằng schema Zod. Mỗi mục có tên, mô tả và props mẫu. Props mẫu chỉ là dữ liệu minh họa trong code, không phải số đo của sản phẩm và không phải bảng giá của DESIGN:OS Generative UI.</p>
+      <ul>
+        <li><code>metric_card</code>: một con số thống kê kèm xu hướng tăng hoặc giảm.</li>
+        <li><code>trend_chart</code>: biểu đồ đường hoặc cột theo thời gian.</li>
+        <li><code>data_table</code>: bảng bản ghi, có chỗ cho tìm kiếm trong mô tả component.</li>
+        <li><code>alert_banner</code>: khối cảnh báo trạng thái hoặc sự cố.</li>
+        <li><code>hero_section</code>: khối đầu trang với tiêu đề và nút.</li>
+        <li><code>feature_grid</code>: lưới giới thiệu tính năng.</li>
+        <li><code>pricing_table</code>: widget để vẽ một bảng giá. Sản phẩm này vẫn miễn phí. Các dòng Starter, Pro, Enterprise trong file là props mẫu của widget.</li>
+        <li><code>cta_section</code>: khối kêu gọi ở cuối trang.</li>
+        <li><code>kanban_board</code>: bảng việc theo cột trạng thái.</li>
+        <li><code>swarm_mission_control</code>: giám sát một bầy sub-agent, ngoại lệ, và hành động cần người duyệt.</li>
+      </ul>
+      <p><code>DesignOSRenderer</code> cần React. <code>package.json</code> khai báo peer React 18 hoặc React 19. Dependency trực tiếp gồm <code>zod</code>, <code>clsx</code>, <code>lucide-react</code>, <code>tailwind-merge</code> và <code>@typesafe-ai/sdk</code>. Đừng đọc nhãn "zero native dependencies" trên trang tiếng Anh như thể gói không có dependency JavaScript.</p>
+    </section>
+
+    <section id="so-sanh" data-pace="chapter" aria-labelledby="so-sanh-h">
+      <h2 id="so-sanh-h" class="ds-heading" data-level="2">innerHTML khác đối soát stream ở điểm nào?</h2>
+      <p>Bảng dưới đây dịch bảng trong README. Cột trái là cách làm thủ công mà README mô tả. Cột phải là điều README gán cho DESIGN:OS Generative UI. Đây là so sánh cách làm, không phải xếp hạng một sản phẩm khác.</p>
+      <table class="ds-table">
+        <thead>
+          <tr>
+            <th>Chiều</th>
+            <th>innerHTML hoặc làm tay</th>
+            <th>DESIGN:OS Generative UI theo README</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Cập nhật DOM khi stream</td>
+            <td>Gán <code>innerHTML</code> từng chunk làm nháy trắng và xóa input.</td>
+            <td>Đối soát morphdom 60fps, giữ canvas, WebGL và input đang focus.</td>
+          </tr>
+          <tr>
+            <td>Tag còn dở</td>
+            <td>Layout vỡ khi <code>svg</code> hoặc <code>table</code> chưa đóng.</td>
+            <td>Tự vá tag và hoãn chạy script đến khi stream xong.</td>
+          </tr>
+          <tr>
+            <td>XSS</td>
+            <td>HTML của mô hình có thể mang thuộc tính nguy hiểm.</td>
+            <td>Sanitizer gỡ thuộc tính nguy hiểm và script không tin cậy.</td>
+          </tr>
+          <tr>
+            <td>Nói chuyện với agent</td>
+            <td>iframe kín không gửi hành động của người dùng về agent.</td>
+            <td><code>DesignOSBridge</code>: <code>sendPrompt</code>, đồng bộ trạng thái, thích ứng theme.</td>
+          </tr>
+          <tr>
+            <td>Telemetry</td>
+            <td>README đặt đối lập với telemetry đám mây không kiểm được.</td>
+            <td>README và PRIVACY.md: skill và script không gửi telemetry, chạy tại máy bạn.</td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section id="coding-agent" data-pace="chapter" aria-labelledby="agent-h">
+      <h2 id="agent-h" class="ds-heading" data-level="2">DESIGN:OS Generative UI làm việc với coding agent ra sao?</h2>
+      <p>README cài cùng một skill, file <code>skills/design-os-generative-ui/SKILL.md</code>, và bộ chẩn đoán <code>/doctor</code>. Các môi trường README ghi tên là Claude Code, OpenAI Codex, Gemini CLI, Google Antigravity, OpenCode, Cursor, Windsurf, và các harness agent khác cùng kiểu copy thư mục skill. Repo không kèm bộ cài riêng cho điện thoại hay một file cài desktop. Nếu một nền tảng không có trong README, trang này không xác nhận nó.</p>
+      <p>Skill bật khi prompt khớp miền của nó. Ba câu README và cookbook dùng làm ví dụ:</p>
+<pre class="ds-code"><code>Build a stream-safe interactive compound-interest and Monte Carlo simulator widget using DesignOSBridge and Chart.js.
+
+Wrap our LLM token stream in createStreamRenderer so incomplete HTML tags reconcile at 60fps via morphdom without resetting canvas state.
+
+Audit this generative UI widget against the DESIGN:OS interactive widget guidelines (zero raw emojis, dark-mode adaptive tokens, and XSS sanitization).</code></pre>
+      <p>README mô tả nạp ngữ cảnh theo từng bước để cửa sổ context của agent không phải nuốt cả repo:</p>
+      <ol class="steps">
+        <li><code>skills/design-os-generative-ui/SKILL.md</code> luôn được nạp trước. README ước lượng khoảng 100 đến 150 dòng: luật định tuyến, trigger, và quy trình.</li>
+        <li><code>docs/cookbook.md</code> chỉ nạp khi cần công thức prompt nhiều bước.</li>
+        <li><code>commands/doctor.md</code> và <code>prompts/doctor.md</code> chỉ nạp khi chạy <code>/doctor</code>.</li>
+        <li><code>llms.txt</code> dành cho crawler, máy trả lời, và pipeline RAG.</li>
+      </ol>
+      <p><code>/doctor</code> trên Claude Code hoặc Codex là kiểm tra chỉ đọc: đường dẫn skill đã cài, manifest plugin, và điều kiện runtime. Nó không sửa repo. <code>python3 scripts/self_check.py</code> kiểm offline: manifest JSON, các file bắt buộc, và sự có mặt của <code>SKILL.md</code>. Khi đạt, script in <code>ok: design-os-generative-ui self-check passed (design-os-generative-ui)</code> và thoát mã 0.</p>
+    </section>
+
+    <section id="cai-dat" data-pace="chapter" aria-labelledby="cai-dat-h">
+      <h2 id="cai-dat-h" class="ds-heading" data-level="2">Cài DESIGN:OS Generative UI như thế nào?</h2>
+      <p>Mọi đường cài trong README đều miễn phí. Chọn một đường khớp agent bạn đang dùng. Tất cả đều đưa về cùng skill và cùng lệnh chẩn đoán.</p>
+      <h3 class="ds-heading" data-level="3">Claude Code</h3>
+      <p>Trong Claude Code, README dùng hai lệnh:</p>
+<pre class="ds-code"><code>/plugin marketplace add jangtrinh/design-os-generative-ui
+/plugin install design-os-generative-ui@design-os-generative-ui</code></pre>
+      <h3 class="ds-heading" data-level="3">Codex</h3>
+<pre class="ds-code"><code>git clone https://github.com/jangtrinh/design-os-generative-ui.git /tmp/design-os-generative-ui
+mkdir -p ~/.codex/skills/design-os-generative-ui ~/.codex/prompts
+cp -R /tmp/design-os-generative-ui/skills/design-os-generative-ui/* ~/.codex/skills/design-os-generative-ui/
+cp /tmp/design-os-generative-ui/prompts/doctor.md ~/.codex/prompts/design-os-generative-ui-doctor.md
+rm -rf /tmp/design-os-generative-ui</code></pre>
+      <h3 class="ds-heading" data-level="3">Gemini CLI và Antigravity</h3>
+<pre class="ds-code"><code>git clone https://github.com/jangtrinh/design-os-generative-ui.git /tmp/design-os-generative-ui
+mkdir -p ~/.gemini/skills/design-os-generative-ui
+cp -R /tmp/design-os-generative-ui/skills/design-os-generative-ui/* ~/.gemini/skills/design-os-generative-ui/
+rm -rf /tmp/design-os-generative-ui</code></pre>
+      <h3 class="ds-heading" data-level="3">OpenCode, Cursor, Windsurf và harness cùng kiểu</h3>
+<pre class="ds-code"><code>git clone https://github.com/jangtrinh/design-os-generative-ui.git /tmp/design-os-generative-ui
+mkdir -p ~/.agents/skills/design-os-generative-ui
+cp -R /tmp/design-os-generative-ui/skills/design-os-generative-ui/* ~/.agents/skills/design-os-generative-ui/
+rm -rf /tmp/design-os-generative-ui</code></pre>
+      <h3 class="ds-heading" data-level="3">Clone để đọc mã và chạy kiểm tra</h3>
+<pre class="ds-code"><code>git clone https://github.com/jangtrinh/design-os-generative-ui.git
+cd design-os-generative-ui
+python3 scripts/self_check.py</code></pre>
+      <p>README còn ghi <code>npm test</code> trong quickstart và trong bảng lệnh. <code>package.json</code> phiên bản 0.1.0 không có script tên <code>test</code>. Script đang có là <code>npm run test:all</code> (<code>tsx tests/run-all-tests.ts</code>), <code>npm run test:demo</code> (<code>tsx tests/demo-10-cases.ts</code>), <code>npm run dev:playground</code> và <code>npm run build</code>. Gỡ cài skill, README dùng:</p>
+<pre class="ds-code"><code>rm -rf ~/.claude/skills/design-os-generative-ui ~/.codex/skills/design-os-generative-ui ~/.gemini/skills/design-os-generative-ui ~/.agents/skills/design-os-generative-ui</code></pre>
+    </section>
+
+    <section id="thu" data-pace="chapter" aria-labelledby="thu-h">
+      <h2 id="thu-h" class="ds-heading" data-level="2">Thử DESIGN:OS Generative UI ra sao?</h2>
+      <p>Sau khi clone, thứ tự an toàn lấy từ README, skill, <code>package.json</code> và trang tiếng Anh. Xem kết quả trước khi đưa hành động ra môi trường thật.</p>
+      <ol class="steps">
+        <li>Chạy self-check offline.
+<pre class="ds-code"><code>python3 scripts/self_check.py</code></pre></li>
+        <li>Chạy suite agentic mà trang tiếng Anh nêu, file có trong repo.
+<pre class="ds-code"><code>npx tsx tests/test-agentic-upgrade.ts</code></pre></li>
+        <li>Chạy demo 10 ca, cũng là script <code>npm run test:demo</code>.
+<pre class="ds-code"><code>npx tsx tests/demo-10-cases.ts</code></pre></li>
+        <li>Mở playground. <code>playground/vite.config.ts</code> đặt cổng 3300.
+<pre class="ds-code"><code>npm run dev:playground</code></pre></li>
+      </ol>
+      <p>README coi là ổn khi self-check in dòng ok và thoát 0, khi bộ test không hồi quy, khi agent tự nạp skill với prompt trong cookbook, và khi lúc chạy không có lưu lượng mạng ra ngoài theo PRIVACY.md. Bộ test <code>tests/run-all-tests.ts</code> chỉ assert độ trễ quyết định nhỏ hơn 2000ms. Repo không công bố một số P50 đã đo.</p>
+    </section>
+
+    <section id="mien-phi" data-pace="chapter" aria-labelledby="mien-phi-h">
+      <h2 id="mien-phi-h" class="ds-heading" data-level="2">DESIGN:OS Generative UI có miễn phí không?</h2>
+      <p>Có. DESIGN:OS Generative UI miễn phí. Không có gì được bán. Bạn không mua giấy phép sử dụng, không mua ghế ngồi, không mua một gói Pro của chính sản phẩm này.</p>
+      <p>LICENSE là PolyForm Shield 1.0.0, dạng source-available (PolyForm Shield). Phần cho phép: làm những gì nếu không có giấy phép thì sẽ đụng bản quyền, với mọi mục đích được phép, gồm dùng và sửa cho công việc thương mại. Phần không phép: cung cấp một sản phẩm cạnh tranh với phần mềm này, hoặc với sản phẩm mà người cấp phép đang cung cấp bằng phần mềm này. Bán hàng cạnh tranh kể cả khi miễn phí vẫn bị coi là cạnh tranh, theo đúng điều Competition trong LICENSE. Lần vi phạm đầu được 32 ngày để sửa sau khi có thông báo viết. Phần mềm cho như hiện có, không bảo hành, trong giới hạn luật cho phép.</p>
+      <p>Widget <code>pricing_table</code> trong catalog có props mẫu tên Starter, Pro và Enterprise. Đó là dữ liệu giả của một component giao diện, không phải giá của DESIGN:OS Generative UI. Trang tiếng Anh có nút Buy Me a Coffee. Đó là lời mời ủng hộ tác giả, không phải giá bán sản phẩm.</p>
+    </section>
+
+    <section id="hoat-dong" data-pace="chapter" aria-labelledby="hoat-dong-h">
+      <h2 id="hoat-dong-h" class="ds-heading" data-level="2">Vòng lặp trong README và trong DesignOSComposer</h2>
+      <p>README mô tả vòng của skill, năm bước:</p>
+      <ol class="steps">
+        <li>Định tuyến ý định: agent khớp yêu cầu với trigger trong frontmatter của <code>SKILL.md</code>.</li>
+        <li>Nạp ngữ cảnh dần: chỉ router được nạp trước. Công thức và script nạp khi cần.</li>
+        <li>Chạy có kiểm: script và hợp đồng chạy tại máy, cùng đầu vào thì cùng kiểu đầu ra.</li>
+        <li>Cổng kiểm: <code>scripts/self_check.py</code> và kiểm thử miền chạy trước khi báo xong.</li>
+        <li>Giao tệp không telemetry: file được ghi vào workspace, README nói không có cuộc gọi mạng ra ngoài ở lớp skill.</li>
+      </ol>
+      <p><code>DesignOSComposer.compose</code> trong <code>src/engine/composer.ts</code> là vòng khác, dành cho việc chọn widget. Nó không mang tên <code>createStreamRenderer</code>.</p>
+      <ol class="steps">
+        <li>Nếu không bị buộc lên mây, composer hỏi adapter Laya tại <code>http://127.0.0.1:8000/predict</code>, timeout mặc định 500ms. Đây là tiến trình cục bộ, chỉ khi bạn đang chạy dịch vụ đó.</li>
+        <li>Nếu chưa có câu trả lời, <code>localOnly</code> đang tắt, và <code>TYPESAFE_API_KEY</code> có giá trị, adapter JEV gọi <code>https://api.typesafe.ai/v1/systemone</code>. Không có khóa thì adapter báo không sẵn sàng và không gọi mạng.</li>
+        <li>Nếu vẫn trống, bộ luật deterministic trong cùng file chọn layout và widget. Test bắt cục bộ khi <code>localOnly</code> bật thì không được gọi JEV.</li>
+        <li>Kết quả là một <code>UISpec</code> đã qua Zod, kèm telemetry nội bộ: engine đã dùng, latency đo trong tiến trình, độ tin cậy, và bán kính ảnh hưởng. Telemetry này là object trả về trong bộ nhớ, không phải beacon phân tích trong PRIVACY.md.</li>
+      </ol>
+      <p><code>listenDesignOSActions</code> nghe sự kiện trình duyệt <code>design-os:action</code>. Trang tiếng Anh gọi đây là cầu hành động có người trong vòng lặp, kèm metadata bán kính ảnh hưởng, để đưa về Claude, ChatGPT và Gemini. Trong mã, hàm đó đăng ký listener trên <code>window</code>. Nó không tự mở một kết nối tới ba sản phẩm đó.</p>
+    </section>
+
+    <section id="gioi-han" data-pace="chapter" aria-labelledby="gioi-han-h">
+      <h2 id="gioi-han-h" class="ds-heading" data-level="2">Giới hạn nào cần biết trước khi dùng?</h2>
+      <p>Giới hạn dưới đây lấy từ README, skill, PRIVACY.md, LICENSE, <code>package.json</code> và <code>src/</code>. Không có con số người dùng, không có benchmark P50, và không có danh sách nền tảng ngoài những tên đã dẫn.</p>
+      <div class="register">
+        <div class="register-row" data-icon="none">
+          <h3>Không phải trang marketing tĩnh</h3>
+          <p>README bảo dùng <code>design-os-github-page</code> khi trang không được agent stream.</p>
+        </div>
+        <div class="register-row" data-icon="none">
+          <h3>Không phải app SwiftUI</h3>
+          <p>README bảo dùng <code>design-os-apple</code> cho iOS và macOS bằng SwiftUI.</p>
+        </div>
+        <div class="register-row" data-icon="none">
+          <h3>Không phải PDF hàng loạt</h3>
+          <p>README bảo dùng <code>design-os-origami</code> khi cần sinh PDF phía server.</p>
+        </div>
+        <div class="register-row" data-icon="none">
+          <h3>Tên trong README chưa có trong src</h3>
+          <p><code>createStreamRenderer</code>, morphdom như một dependency, và <code>DesignOSBridge</code> được README và skill mô tả. Chúng không được export từ <code>src/index.ts</code>. Đừng viết code gọi các tên đó rồi kỳ vọng bản 0.1.0 biên dịch được, trừ khi bạn tự thêm.</p>
+        </div>
+        <div class="register-row" data-icon="none">
+          <h3>npm test chưa là script</h3>
+          <p>README viết <code>npm test</code>. <code>package.json</code> không định nghĩa script đó. Dùng <code>npm run test:all</code> hoặc <code>npx tsx</code> với file trong <code>tests/</code>.</p>
+        </div>
+        <div class="register-row" data-icon="none">
+          <h3>Cục bộ là mặc định, không phải lúc nào cũng offline</h3>
+          <p>Skill và script không gửi telemetry, theo PRIVACY.md. Composer vẫn có đường mây tùy chọn khi có <code>TYPESAFE_API_KEY</code> và <code>localOnly</code> tắt. Muốn chặn đường đó, bật <code>localOnly</code>. Không có khóa thì đường mây không chạy.</p>
+        </div>
+        <div class="register-row" data-icon="none">
+          <h3>Không có số đo mili giây đã công bố</h3>
+          <p>Một số câu trên bản tiếng Anh cũ từng ghi độ trễ P50. README không công bố số đó. Test chỉ chặn latency dưới 2000ms. Props mẫu trong <code>feature_grid</code> có câu chữ demo. Đừng lấy câu demo trong catalog làm thông số sản phẩm.</p>
+        </div>
+        <div class="register-row" data-icon="none">
+          <h3>Không được bán lại hoặc làm sản phẩm cạnh tranh</h3>
+          <p>Dùng miễn phí không có nghĩa là được đóng gói lại thành một sản phẩm cạnh tranh với DESIGN:OS Generative UI. Điều Noncompete trong PolyForm Shield nói rõ việc đó.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="faq" class="faq" data-pace="chapter" aria-labelledby="faq-h">
+      <h2 id="faq-h" class="ds-heading" data-level="2">Câu hỏi thường gặp</h2>
+      <details open>
+        <summary>DESIGN:OS Generative UI là gì? <svg class="ph" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M213.66,101.66l-80,80a8,8,0,0,1-11.32,0l-80-80A8,8,0,0,1,53.66,90.34L128,164.69l74.34-74.35a8,8,0,0,1,11.32,11.32Z"/></svg></summary>
+        <p>DESIGN:OS Generative UI là runtime giao diện sinh bởi AI, kèm hướng dẫn cho coding agent. Sản phẩm miễn phí và source-available (PolyForm Shield). README mô tả sanitizer cho HTML đang stream, đối soát morphdom, và hướng dẫn soạn widget với Chart.js, KaTeX, Mermaid và Three.js, dùng trong Claude Artifacts, ChatGPT Canvas, Gemini và webview của agent.</p>
+      </details>
+      <details>
+        <summary>DESIGN:OS Generative UI có miễn phí không? <svg class="ph" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M213.66,101.66l-80,80a8,8,0,0,1-11.32,0l-80-80A8,8,0,0,1,53.66,90.34L128,164.69l74.34-74.35a8,8,0,0,1,11.32,11.32Z"/></svg></summary>
+        <p>Có. DESIGN:OS Generative UI miễn phí. Không có gì được bán. Giấy phép là source-available (PolyForm Shield) 1.0.0: được dùng và sửa, kể cả công việc thương mại, nhưng không được bán lại và không được đưa ra sản phẩm cạnh tranh với nó.</p>
+      </details>
+      <details>
+        <summary>Cài DESIGN:OS Generative UI như thế nào? <svg class="ph" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M213.66,101.66l-80,80a8,8,0,0,1-11.32,0l-80-80A8,8,0,0,1,53.66,90.34L128,164.69l74.34-74.35a8,8,0,0,1,11.32,11.32Z"/></svg></summary>
+        <p>Làm theo README. Trong Claude Code, thêm marketplace jangtrinh/design-os-generative-ui rồi cài plugin. Hoặc clone https://github.com/jangtrinh/design-os-generative-ui và chạy python3 scripts/self_check.py. package.json có npm run test:all, npm run test:demo và npm run dev:playground. README còn ghi npm test, nhưng package.json không có script tên test.</p>
+      </details>
+      <details>
+        <summary>DESIGN:OS Generative UI làm việc với coding agent ra sao? <svg class="ph" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M213.66,101.66l-80,80a8,8,0,0,1-11.32,0l-80-80A8,8,0,0,1,53.66,90.34L128,164.69l74.34-74.35a8,8,0,0,1,11.32,11.32Z"/></svg></summary>
+        <p>README cài cùng một skill cho Claude Code, Codex, Gemini CLI, Antigravity, OpenCode, Cursor và Windsurf. Skill khớp prompt với skills/design-os-generative-ui/SKILL.md, rồi mới nạp docs/cookbook.md hoặc lệnh doctor khi cần. Dùng cho widget tương tác được stream. README nói không dùng cho trang marketing tĩnh, app SwiftUI native, hoặc PDF hàng loạt phía server.</p>
+      </details>
+      <details>
+        <summary>DESIGN:OS Generative UI có gửi telemetry không? <svg class="ph" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M213.66,101.66l-80,80a8,8,0,0,1-11.32,0l-80-80A8,8,0,0,1,53.66,90.34L128,164.69l74.34-74.35a8,8,0,0,1,11.32,11.32Z"/></svg></summary>
+        <p>PRIVACY.md nói skill, script và plugin manifest không gửi telemetry. DesignOSComposer gọi endpoint cục bộ 127.0.0.1:8000. Adapter đám mây chỉ chạy khi có TYPESAFE_API_KEY và localOnly tắt. Nếu không, bộ máy deterministic trong repository được dùng.</p>
+      </details>
+      <details>
+        <summary>Khi nào không nên dùng DESIGN:OS Generative UI? <svg class="ph" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M213.66,101.66l-80,80a8,8,0,0,1-11.32,0l-80-80A8,8,0,0,1,53.66,90.34L128,164.69l74.34-74.35a8,8,0,0,1,11.32,11.32Z"/></svg></summary>
+        <p>README khuyên không dùng cho landing tĩnh mà agent không stream (xem design-os-github-page), ứng dụng SwiftUI native (xem design-os-apple), và PDF hàng loạt phía server (xem design-os-origami).</p>
+      </details>
+    </section>
+
+    <section aria-labelledby="read-h">
+      <h2 id="read-h" class="ds-heading" data-level="3">Đọc tiếp</h2>
+      <div class="link-list">
+        <a class="ds-icon-row" href="../" hreflang="en" lang="en">
+          <span class="ds-icon-row-label">Bản tiếng Anh của trang này</span>
+          <span class="ds-icon-row-meta">en</span>
+        </a>
+        <a class="ds-icon-row" href="https://github.com/jangtrinh/design-os-generative-ui#readme">
+          <span class="ds-icon-row-label">README: cài đặt, vòng lặp, và giới hạn</span>
+          <span class="ds-icon-row-meta">github</span>
+        </a>
+        <a class="ds-icon-row" href="https://github.com/jangtrinh/design-os-generative-ui/blob/main/docs/cookbook.md">
+          <span class="ds-icon-row-label">Cookbook: ba prompt mẫu và lệnh chẩn đoán</span>
+          <span class="ds-icon-row-meta">docs</span>
+        </a>
+        <a class="ds-icon-row" href="https://github.com/jangtrinh/design-os-generative-ui/blob/main/LICENSE">
+          <span class="ds-icon-row-label">PolyForm Shield 1.0.0: dùng miễn phí, không bán lại, không sản phẩm cạnh tranh</span>
+          <span class="ds-icon-row-meta">license</span>
+        </a>
+        <a class="ds-icon-row" href="https://www.jang.work/?utm_source=github&amp;utm_medium=pages&amp;utm_campaign=design-os-generative-ui">
+          <span class="ds-icon-row-label">Jang Trịnh, tác giả, tại jang.work</span>
+          <span class="ds-icon-row-meta">author</span>
+        </a>
+      </div>
+      <p>README còn liệt kê các engine khác trong hệ DESIGN:OS. Danh sách đầy đủ, kèm liên kết, nằm ở bản tiếng Anh, mục ecosystem. Trang này không đặt lại tên các dự án đó.</p>
+    </section>
+  </main>
+
+  <footer class="ds-shell-footer">
+    <div class="ds-shell-footer-inner">
+      <a class="wordmark" href="https://jangtrinh.github.io/design-os/">DESIGN:OS</a>
+      <nav class="ds-shell-footer-nav" aria-label="Chân trang">
+        <a class="ds-tab" href="../" hreflang="en" lang="en">English</a>
+        <a class="ds-tab" href="https://github.com/jangtrinh/design-os-generative-ui">GitHub</a>
+        <a class="ds-tab" href="https://github.com/jangtrinh/design-os-generative-ui/blob/main/LICENSE">PolyForm Shield</a>
+        <a class="ds-tab" href="https://www.jang.work/?utm_source=github&amp;utm_medium=pages&amp;utm_campaign=design-os-generative-ui">jang.work</a>
+        <a class="ds-tab" href="#main">Lên đầu trang</a>
+      </nav>
+    </div>
+  </footer>
+</div>
+</body>
+</html>
