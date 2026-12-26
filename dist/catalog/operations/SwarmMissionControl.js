@@ -108,7 +108,7 @@ export const swarmDefaultProps = {
 };
 export const swarmSystem1Criteria = "Quản trị multi-agent swarm, giám sát bầy sub-agents tự trị, điều phối agentic workflow theo ngoại lệ, cây phân tích sự cố root cause, phê duyệt hành động can thiệp khẩn cấp (HITL)";
 export const SwarmMissionControl = (props) => {
-    const { title = swarmDefaultProps.title, swarmHealth = swarmDefaultProps.swarmHealth, activeAgentsCount = swarmDefaultProps.activeAgentsCount, totalTasksCompleted = swarmDefaultProps.totalTasksCompleted, agents = swarmDefaultProps.agents, rootCauseAlert = swarmDefaultProps.rootCauseAlert, actions = swarmDefaultProps.actions, onAction, } = props;
+    const { title, swarmHealth, activeAgentsCount, totalTasksCompleted, agents, rootCauseAlert, actions, onAction, } = props;
     const handleActionClick = (action) => {
         // 1. Dispatch custom event on window for cross-framework subscribers
         dispatchDesignOSAction(action, "swarm_mission_control");

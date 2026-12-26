@@ -1,0 +1,62 @@
+import "./offline.js";
+import assert from "node:assert/strict";
+import test from "node:test";
+import React from "react";
+import { renderToString } from "react-dom/server";
+import { defaultCatalog } from "../src/catalog/registry.js";
+import { CTASection } from "../src/catalog/marketing/CTASection.js";
+import { DesignOSComposer } from "../src/engine/composer.js";
+import { DesignOSRenderer } from "../src/renderer/DesignOSRenderer.js";
+import type { UISpec } from "../src/engine/types.js";
+
+const render = (type: string, props: Record<string, unknown>) =>
+  renderToString(
+    React.createElement(DesignOSRenderer, {
+      spec: { layout: "stack", components: [{ id: "a", type, props }] } as UISpec,
+    })
+  );
+
+test("a composed card shows its own period, not the catalog sample note", async () => {
+  const { spec } = await new DesignOSComposer().compose("dashboard doanh thu");
+  const html = renderToString(React.createElement(DesignOSRenderer, { spec }));
+  assert.ok(html.includes("so với tuần trước"));
+  assert.ok(!html.includes("Đạt 112% mục tiêu tháng"));
+});
+
+test("a table without rows reports the missing data instead of sample orders", () => {
+  const html = render("data_table", { title: "Đơn hàng của tôi" });
+  assert.ok(!html.includes("Nguyễn Văn A"));
+  assert.ok(html.includes("Lỗi xác thực"));
+  assert.ok(html.includes("rows"));
+});
+
+test("a healthy swarm shows no alert and no approve button", () => {
+  const html = render("swarm_mission_control", {
+    title: "Production",
+    swarmHealth: "healthy",
+    activeAgentsCount: 1,
+    totalTasksCompleted: 2,
+    agents: [],
+  });
+  assert.ok(html.includes("HEALTHY"));
+  assert.ok(!html.includes("CRITICAL"));
+  assert.ok(!html.includes("<button"));
+});
+
+test("the sign-up block does not invent a guarantee", () => {
+  const html = renderToString(
+    React.createElement(CTASection, {
+      headline: "h",
+      subheadline: "s",
+      buttonText: "b",
+      showEmailInput: true,
+    })
+  );
+  assert.ok(!html.includes("Không cần thẻ tín dụng"));
+});
+
+test("every catalog sample still renders when passed in full", () => {
+  for (const [id, meta] of Object.entries(defaultCatalog)) {
+    assert.ok(!render(id, meta.defaultProps).includes("Lỗi xác thực"), id);
+  }
+});

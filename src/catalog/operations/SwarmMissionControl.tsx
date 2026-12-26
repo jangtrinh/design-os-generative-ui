@@ -122,13 +122,13 @@ export const swarmSystem1Criteria =
 
 export const SwarmMissionControl: React.FC<SwarmMissionControlProps> = (props) => {
   const {
-    title = swarmDefaultProps.title,
-    swarmHealth = swarmDefaultProps.swarmHealth,
-    activeAgentsCount = swarmDefaultProps.activeAgentsCount,
-    totalTasksCompleted = swarmDefaultProps.totalTasksCompleted,
-    agents = swarmDefaultProps.agents,
-    rootCauseAlert = swarmDefaultProps.rootCauseAlert,
-    actions = swarmDefaultProps.actions,
+    title,
+    swarmHealth,
+    activeAgentsCount,
+    totalTasksCompleted,
+    agents,
+    rootCauseAlert,
+    actions,
     onAction,
   } = props;
 

@@ -27,6 +27,13 @@ export const DesignOSRenderer = ({ spec, catalog = defaultCatalog, className = "
     }
     return (_jsx("div", { className: `w-full ${className}`, children: _jsx(LayoutContainer, { layout: spec.layout, title: spec.title, description: spec.description, children: renderedElements }) }));
 };
+function describeError(err) {
+    // Checked by shape: a custom catalog may bring its own copy of zod.
+    if (Array.isArray(err?.issues)) {
+        return err.issues.map((i) => `${i.path.join(".") || "props"}: ${i.message}`).join("; ");
+    }
+    return err instanceof Error ? err.message : String(err);
+}
 function renderComponent(comp, catalog, onError) {
     const meta = catalog[comp.type];
     if (!meta) {
@@ -34,17 +41,16 @@ function renderComponent(comp, catalog, onError) {
     }
     // Type-safe Zod validation
     try {
-        const validatedProps = meta.schema.parse({
-            ...meta.defaultProps,
-            ...comp.props,
-        });
+        // defaultProps is sample content for the composer. Merging it here would show
+        // invented figures wherever the spec leaves a field out.
+        const validatedProps = meta.schema.parse(comp.props ?? {});
         const Component = meta.component;
         return _jsx(Component, { ...validatedProps }, comp.id);
     }
     catch (err) {
         if (onError)
             onError(err);
-        return (_jsxs("div", { className: "rounded-lg border border-rose-300 dark:border-rose-900 bg-rose-50 dark:bg-rose-950/30 p-3 text-xs text-rose-800 dark:text-rose-200 flex items-center gap-2", children: [_jsx(AlertCircle, { className: "w-4 h-4 shrink-0 text-rose-600" }), _jsxs("span", { children: ["L\u1ED7i x\u00E1c th\u1EF1c Zod Schema [", comp.type, "]: ", err.message] })] }, comp.id));
+        return (_jsxs("div", { className: "rounded-lg border border-rose-300 dark:border-rose-900 bg-rose-50 dark:bg-rose-950/30 p-3 text-xs text-rose-800 dark:text-rose-200 flex items-center gap-2", children: [_jsx(AlertCircle, { className: "w-4 h-4 shrink-0 text-rose-600" }), _jsxs("span", { children: ["L\u1ED7i x\u00E1c th\u1EF1c Zod Schema [", comp.type, "]: ", describeError(err)] })] }, comp.id));
     }
 }
 //# sourceMappingURL=DesignOSRenderer.js.map

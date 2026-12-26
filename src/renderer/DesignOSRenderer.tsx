@@ -64,6 +64,14 @@ export const DesignOSRenderer: React.FC<DesignOSRendererProps> = ({
   );
 };
 
+function describeError(err: any): string {
+  // Checked by shape: a custom catalog may bring its own copy of zod.
+  if (Array.isArray(err?.issues)) {
+    return err.issues.map((i: any) => `${i.path.join(".") || "props"}: ${i.message}`).join("; ");
+  }
+  return err instanceof Error ? err.message : String(err);
+}
+
 function renderComponent(
   comp: { id: string; type: string; props: Record<string, any> },
   catalog: CatalogRegistry,
@@ -85,10 +93,9 @@ function renderComponent(
 
   // Type-safe Zod validation
   try {
-    const validatedProps = meta.schema.parse({
-      ...meta.defaultProps,
-      ...comp.props,
-    });
+    // defaultProps is sample content for the composer. Merging it here would show
+    // invented figures wherever the spec leaves a field out.
+    const validatedProps = meta.schema.parse(comp.props ?? {});
     const Component = meta.component;
     return <Component key={comp.id} {...validatedProps} />;
   } catch (err: any) {
@@ -99,7 +106,7 @@ function renderComponent(
         className="rounded-lg border border-rose-300 dark:border-rose-900 bg-rose-50 dark:bg-rose-950/30 p-3 text-xs text-rose-800 dark:text-rose-200 flex items-center gap-2"
       >
         <AlertCircle className="w-4 h-4 shrink-0 text-rose-600" />
-        <span>Lỗi xác thực Zod Schema [{comp.type}]: {err.message}</span>
+        <span>Lỗi xác thực Zod Schema [{comp.type}]: {describeError(err)}</span>
       </div>
     );
   }
