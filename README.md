@@ -37,7 +37,7 @@ Many generative UI tools ask a language model to write markup. The output can be
 
 ## Quickstart
 
-You need React and Tailwind CSS in your app. The package is installed from GitHub; it is not on npm.
+You need React 18 or 19 and Tailwind CSS in your app. The form in step 2 needs React 19. The package is installed from GitHub; it is not on npm.
 
 ```bash
 npm install github:jangtrinh/design-os-generative-ui

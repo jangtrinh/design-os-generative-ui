@@ -27,7 +27,7 @@ Do not use it to build free-form HTML widgets, static marketing pages (`design-o
 
 ## Workflow
 
-1. Check that the app uses React and Tailwind CSS. Install with `npm install github:jangtrinh/design-os-generative-ui`.
+1. Check that the app uses React 18 or 19 and Tailwind CSS. Install with `npm install github:jangtrinh/design-os-generative-ui`.
 2. Make Tailwind scan the package. Tailwind 4: `@source "../node_modules/design-os-generative-ui/dist";` in the main CSS file. Tailwind 3: add `"./node_modules/design-os-generative-ui/dist/**/*.js"` to `content`.
 3. Compose on the server, replace the props, and render on the client:
 
