@@ -1,5 +1,6 @@
 import * as React from "react";
 import { z } from "zod";
+import { uniqueKeys } from "../../unique-keys.js";
 
 export const KanbanBoardSchema = z.object({
   title: z.string(),
@@ -113,6 +114,8 @@ export const KanbanBoard: React.FC<KanbanBoardProps> = ({
     0
   );
 
+  const columnKeys = uniqueKeys(columns.map((column) => column.id));
+
   return (
     <section
       aria-label={title || "Bảng công việc"}
@@ -136,9 +139,12 @@ export const KanbanBoard: React.FC<KanbanBoardProps> = ({
         </p>
       ) : (
         <div className="grid grid-cols-1 items-start gap-4 md:grid-cols-2 xl:grid-cols-3">
-          {columns.map((column) => (
+          {columns.map((column, i) => {
+            const taskKeys = uniqueKeys(column.tasks.map((task) => task.id));
+
+            return (
             <section
-              key={column.id}
+              key={columnKeys[i]}
               className="min-w-0 rounded-xl border border-zinc-800/80 bg-zinc-950/60 p-3.5 shadow-sm"
             >
               <header className="mb-4 flex items-center justify-between px-1">
@@ -157,12 +163,12 @@ export const KanbanBoard: React.FC<KanbanBoardProps> = ({
               </header>
 
               <div className="space-y-2.5">
-                {column.tasks.map((task) => {
+                {column.tasks.map((task, j) => {
                   const priority = priorities[task.priority];
 
                   return (
                     <div
-                      key={task.id}
+                      key={taskKeys[j]}
                       className="rounded-lg border border-zinc-800 bg-zinc-900/90 p-3.5 hover:border-zinc-700 transition-colors shadow-sm"
                     >
                       <h4 className="text-xs font-medium text-zinc-200 leading-relaxed">
@@ -184,7 +190,8 @@ export const KanbanBoard: React.FC<KanbanBoardProps> = ({
                 })}
               </div>
             </section>
-          ))}
+            );
+          })}
         </div>
       )}
     </section>

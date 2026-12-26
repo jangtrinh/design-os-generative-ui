@@ -1,6 +1,7 @@
 import React, { useState } from "react";
 import { z } from "zod";
 import { Search } from "lucide-react";
+import { uniqueKeys } from "../../unique-keys.js";
 
 export const DataTableSchema = z.object({
   title: z.string().describe("Tên bảng dữ liệu"),
@@ -26,6 +27,7 @@ export const DataTable: React.FC<DataTableProps> = ({
   rows,
 }) => {
   const [searchTerm, setSearchTerm] = useState("");
+  const columnKeys = uniqueKeys(columns.map((col) => col.key));
 
   const filteredRows = rows.filter((row) => {
     if (!searchTerm.trim()) return true;
@@ -60,9 +62,9 @@ export const DataTable: React.FC<DataTableProps> = ({
         <table className="w-full text-left text-xs">
           <thead>
             <tr className="border-b border-zinc-100 dark:border-zinc-800 text-zinc-500 dark:text-zinc-400 font-medium">
-              {columns.map((col) => (
+              {columns.map((col, i) => (
                 <th
-                  key={col.key}
+                  key={columnKeys[i]}
                   className={`pb-2.5 pt-1 px-3 ${
                     col.align === "center"
                       ? "text-center"
@@ -89,13 +91,13 @@ export const DataTable: React.FC<DataTableProps> = ({
                   key={idx}
                   className="hover:bg-zinc-50/80 dark:hover:bg-zinc-900/50 transition-colors"
                 >
-                  {columns.map((col) => {
+                  {columns.map((col, i) => {
                     const val = row[col.key];
                     const isStatus = col.key.toLowerCase().includes("status") || col.key.toLowerCase().includes("trạng thái");
                     
                     return (
                       <td
-                        key={col.key}
+                        key={columnKeys[i]}
                         className={`py-3 px-3 text-zinc-800 dark:text-zinc-200 ${
                           col.align === "center"
                             ? "text-center"
