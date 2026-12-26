@@ -2,6 +2,7 @@
   "name": "design-os-generative-ui",
   "version": "0.1.0",
   "description": "Ultra-fast System 1 Generative UI engine powered by Laya-MLX and TypeSafe JEV Cascade Router",
+  "license": "SEE LICENSE IN LICENSE",
   "type": "module",
   "main": "./dist/index.js",
   "module": "./dist/index.js",

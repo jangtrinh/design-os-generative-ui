@@ -20,7 +20,9 @@ All notable changes to `design-os-generative-ui` are documented in this file.
 ### Added
 - `npm test`, which runs offline, and a CI workflow.
 
-## [1.0.0] - 2026-10-14
+## [0.1.0] - 2026-10-14
+
+The plugin manifests called this version 1.0.0. They now follow `package.json`.
 
 ### Added
 - Standardized **AI-Ready Repository Delivery Package** (`.claude-plugin`, `.codex-plugin`, `.agents/plugins`, `.factory-plugin`).
