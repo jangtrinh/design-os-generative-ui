@@ -15,6 +15,6 @@ python3 scripts/self_check.py
 
 ## Guidelines
 
-1. **Zero Telemetry**: Never introduce external network calls, analytics, or unpinned runtime dependencies.
+1. **No new network calls**: `compose()` may call `localEndpoint` and TypeSafe, as [`PRIVACY.md`](PRIVACY.md) describes. Do not add other calls, analytics, or unpinned runtime dependencies. `localOnly` must stay on this machine.
 2. **Progressive Context Disclosure**: Keep `skills/design-os-generative-ui/SKILL.md` concise (~150 lines) and place detailed recipes in `docs/cookbook.md`.
 3. **Conventional Commits**: Use `feat:`, `fix:`, `docs:`, or `chore:` commit prefixes.
