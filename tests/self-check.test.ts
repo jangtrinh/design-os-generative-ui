@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { spawnSync } from "node:child_process";
-import { cpSync, mkdtempSync, rmSync, writeFileSync } from "node:fs";
+import { cpSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import path from "node:path";
 import test, { after } from "node:test";
@@ -27,12 +27,23 @@ test("an intact copy passes", () => {
   assert.equal(status, 0, stderr);
 });
 
+test("other valid manifest and frontmatter shapes pass", () => {
+  const { status, stderr } = check((at) => {
+    const pkg = JSON.parse(readFileSync(at("package.json"), "utf8"));
+    pkg.exports = { ".": { import: { types: "./dist/index.d.ts", default: "./dist/index.js" } } };
+    writeFileSync(at("package.json"), JSON.stringify(pkg));
+    writeFileSync(at(SKILL), "---\nname: design-os-generative-ui\ndescription: >\n  Use when testing.\n---\n");
+  });
+  assert.equal(status, 0, stderr);
+});
+
 const broken: [string, RegExp, (at: (rel: string) => string) => void][] = [
   ["a missing Claude plugin manifest", /\.claude-plugin\/plugin\.json/, (at) => rmSync(at(".claude-plugin/plugin.json"))],
   ["a truncated Claude plugin manifest", /\.claude-plugin\/plugin\.json/, (at) => writeFileSync(at(".claude-plugin/plugin.json"), "{")],
   ["an empty skill", /SKILL\.md/, (at) => writeFileSync(at(SKILL), "")],
   ["a skill without frontmatter", /SKILL\.md/, (at) => writeFileSync(at(SKILL), "# Title\n")],
   ["a skill without a description", /description/, (at) => writeFileSync(at(SKILL), "---\nname: design-os-generative-ui\n---\n# Title\n")],
+  ["a skill with an empty block description", /description/, (at) => writeFileSync(at(SKILL), "---\nname: design-os-generative-ui\ndescription: >\n---\n")],
   ["a skill whose name is not its folder", /name/, (at) => writeFileSync(at(SKILL), "---\nname: other\ndescription: d\n---\n")],
   ["a missing package.json", /package\.json/, (at) => rmSync(at("package.json"))],
   ["a missing build", /dist\/index\.js/, (at) => rmSync(at("dist"), { recursive: true })],

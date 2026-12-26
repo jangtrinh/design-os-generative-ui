@@ -34,18 +34,24 @@ REQUIRED_FILES = (
 )
 
 
+BLOCK_MARKERS = {">", "|", ">-", "|-", ">+", "|+"}
+
+
 def frontmatter(text: str) -> dict[str, str]:
-    """Top-level `key: value` pairs of a SKILL.md header. Empty when there is no closed header."""
+    """Top-level keys of a SKILL.md header, block text included. Empty when there is no closed header."""
     lines = text.splitlines()
     if not lines or lines[0].strip() != "---" or "---" not in (line.strip() for line in lines[1:]):
         return {}
     fields: dict[str, str] = {}
+    key = ""
     for line in lines[1:]:
         if line.strip() == "---":
             break
-        key, sep, value = line.partition(":")
-        if sep and not line[0].isspace():
-            fields[key.strip()] = value.strip().strip("\"'")
+        if line[:1].isspace():
+            fields[key] = f"{fields.get(key, '')} {line.strip()}".strip()
+        elif ":" in line:
+            key, value = (part.strip() for part in line.split(":", 1))
+            fields[key] = "" if value in BLOCK_MARKERS else value.strip("\"'")
     return fields
 
 
@@ -62,15 +68,23 @@ def check_skill(path: Path) -> list[str]:
     return issues
 
 
+def entry_files(node: object) -> set[str]:
+    """Every file named under `main`, `types` or `exports`, at any depth."""
+    if isinstance(node, str):
+        return {node}
+    if isinstance(node, dict):
+        return set().union(*(entry_files(value) for value in node.values()))
+    return set()
+
+
 def check_entry_points(package: dict) -> list[str]:
-    entry = package.get("exports", {}).get(".", {})
-    targets = {package.get("main"), package.get("types"), *entry.values()} - {None}
+    targets = entry_files({key: package.get(key) for key in ("main", "types", "exports")})
     if not targets:
         return ["package.json declares no entry point"]
     return [
         f"package.json points at {target.removeprefix('./')}, which is missing: run 'npm run build'"
         for target in sorted(targets)
-        if not (ROOT / target).is_file()
+        if "*" not in target and not (ROOT / target).is_file()
     ]
 
 
