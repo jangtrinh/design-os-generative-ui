@@ -1,5 +1,5 @@
 import { jsx as _jsx, jsxs as _jsxs } from "react/jsx-runtime";
-import { useState } from "react";
+import React from "react";
 import { z } from "zod";
 import { Search } from "lucide-react";
 import { uniqueKeys } from "../../unique-keys.js";
@@ -16,7 +16,7 @@ export const DataTableSchema = z.object({
     rows: z.array(z.record(z.any())).describe("Dữ liệu các hàng"),
 });
 export const DataTable = ({ title, description, columns, rows, }) => {
-    const [searchTerm, setSearchTerm] = useState("");
+    const [searchTerm, setSearchTerm] = React.useState("");
     const columnKeys = uniqueKeys(columns.map((col) => col.key));
     const filteredRows = rows.filter((row) => {
         if (!searchTerm.trim())

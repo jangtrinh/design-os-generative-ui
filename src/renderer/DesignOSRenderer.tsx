@@ -1,3 +1,5 @@
+"use client";
+
 import React from "react";
 import type { AnyComponentMetadata, CatalogRegistry } from "../catalog/types.js";
 import { defaultCatalog } from "../catalog/registry.js";

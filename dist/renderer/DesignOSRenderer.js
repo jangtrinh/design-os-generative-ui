@@ -1,3 +1,4 @@
+"use client";
 import { jsx as _jsx, jsxs as _jsxs } from "react/jsx-runtime";
 import { defaultCatalog } from "../catalog/registry.js";
 import { LayoutContainer } from "./LayoutContainer.js";
