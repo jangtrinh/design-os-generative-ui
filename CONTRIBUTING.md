@@ -7,8 +7,10 @@ Thank you for contributing to **DESIGN:OS Generative UI** (`DESIGN:OS`).
 Every pull request must pass the local self-check and repository test suite before merge:
 
 ```bash
-python3 scripts/self_check.py
+npm ci
+npm run build          # commit dist/ when src/ changed
 npm test
+python3 scripts/self_check.py
 ```
 
 ## Guidelines

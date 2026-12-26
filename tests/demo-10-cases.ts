@@ -264,7 +264,9 @@ async function run10CasesBenchmark() {
   return { results, p50, passCount };
 }
 
-run10CasesBenchmark().catch((err) => {
+run10CasesBenchmark().then(({ passCount }) => {
+  if (passCount !== DEMO_CASES.length) process.exitCode = 1;
+}).catch((err) => {
   console.error("Benchmark error:", err);
   process.exit(1);
 });

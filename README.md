@@ -52,6 +52,7 @@ Naively setting `innerHTML` on an LLM token stream causes severe layout thrashin
 ```bash
 git clone https://github.com/jangtrinh/design-os-generative-ui.git
 cd design-os-generative-ui
+npm install
 npm test
 ```
 
@@ -184,7 +185,7 @@ Once installed, `skills/design-os-generative-ui/SKILL.md` activates automaticall
 | :--- | :--- | :--- |
 | `/doctor` | Claude Code / Codex | Read-only diagnostic check of installed skill paths, plugin manifests, and runtime prerequisites |
 | `python3 scripts/self_check.py` | Terminal / CI | Deterministic offline verification of manifests, skill contracts, and governance files |
-| `npm test` | Terminal / CI | Run the streaming sanitizer, morphdom reconciliation, and DesignOSBridge test suite |
+| `npm test` | Terminal / CI | Run the catalog, composer, renderer and action-event tests offline (run `npm install` first) |
 
 ---
 

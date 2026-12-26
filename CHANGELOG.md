@@ -2,6 +2,24 @@
 
 All notable changes to `design-os-generative-ui` are documented in this file.
 
+## [Unreleased]
+
+### Changed
+- **Breaking:** the renderer no longer completes a partial spec from the catalog's `defaultProps`. A missing required field shows the validation box, which names the field. Pass the fields yourself, or spread `meta.defaultProps` into `props` to keep the sample content.
+- **Breaking:** with `localOnly`, `compose()` throws when `localEndpoint` is not `localhost`, `127.x.x.x` or `[::1]`, and redirects are refused.
+- `onError` runs after render instead of during it, so it can be a state setter. It now also reports unknown component types, malformed specs and components that throw.
+- `localEndpoint` per call, and `forceCloud`, `localTimeoutMs` and `cloudTimeoutMs` in the constructor, now take effect.
+
+### Fixed
+- A component that throws, or a spec with the wrong shape, no longer unmounts the host page.
+- Components that share an id no longer leave stale cards behind after an update.
+- `TrendChart` handles very long series and extreme values.
+- An engine reply outside the catalog or the layout list is refused, and the next layer decides.
+- `scripts/self_check.py` fails on a broken Claude manifest, skill or build.
+
+### Added
+- `npm test`, which runs offline, and a CI workflow.
+
 ## [1.0.0] - 2026-10-14
 
 ### Added

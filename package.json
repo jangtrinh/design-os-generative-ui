@@ -20,7 +20,9 @@
   "scripts": {
     "build": "tsc",
     "prepare": "tsc",
-    "test:all": "tsx tests/run-all-tests.ts",
+    "test": "npm run test:all && npm run test:unit",
+    "test:all": "tsx tests/run-all-tests.ts && tsx tests/test-agentic-upgrade.ts && tsx tests/test-hybrid-kanban.ts && tsx --import ./tests/offline.ts tests/demo-10-cases.ts",
+    "test:unit": "tsx --test --test-concurrency=2 tests/*.test.ts",
     "test:demo": "tsx tests/demo-10-cases.ts",
     "dev:playground": "vite playground",
     "build:playground": "vite build playground"
@@ -42,10 +44,12 @@
     "@types/react-dom": "^19.0.3",
     "@vitejs/plugin-react": "^4.3.4",
     "autoprefixer": "^10.4.20",
+    "jsdom": "^26.1.0",
     "postcss": "^8.5.1",
     "react": "^19.0.0",
     "react-dom": "^19.0.0",
     "tailwindcss": "^3.4.17",
+    "tsx": "^4.23.16",
     "typescript": "^5.7.3",
     "vite": "^6.1.0"
   }

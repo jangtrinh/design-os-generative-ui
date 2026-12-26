@@ -49,7 +49,7 @@ export interface ComposeResult {
 export interface ComposeOptions {
   cascadeThreshold?: number; // Default 0.30
   forceCloud?: boolean;
-  localOnly?: boolean; // When true: strictly offline/edge on Apple Silicon ($0 token, zero cloud leak)
+  localOnly?: boolean; // When true: never calls the cloud, and compose() throws if localEndpoint is not a loopback address
   localEndpoint?: string; // Default http://127.0.0.1:8000/predict
   localTimeoutMs?: number; // Default 500ms
   cloudTimeoutMs?: number; // Default 3000ms

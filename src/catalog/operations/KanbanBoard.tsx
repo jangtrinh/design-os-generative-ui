@@ -105,8 +105,8 @@ export const kanbanSystem1Criteria =
   "Bảng Kanban kéo thả task, quản lý công việc agile sprint theo cột tiến độ dự án (To Do, In Progress, Done), danh sách thẻ nhiệm vụ công việc.";
 
 export const KanbanBoard: React.FC<KanbanBoardProps> = ({
-  title = kanbanDefaultProps.title,
-  columns = kanbanDefaultProps.columns,
+  title,
+  columns = [],
 }) => {
   const taskCount = columns.reduce(
     (total, column) => total + column.tasks.length,

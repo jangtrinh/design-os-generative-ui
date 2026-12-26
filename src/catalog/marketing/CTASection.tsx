@@ -17,7 +17,7 @@ export const CTASection: React.FC<CTASectionProps> = ({
   subheadline,
   buttonText = "Đăng ký trải nghiệm",
   showEmailInput = true,
-  guaranteeText = "Không cần thẻ tín dụng • Triển khai dưới 5 phút",
+  guaranteeText,
 }) => {
   return (
     <div className="rounded-2xl border border-zinc-900 bg-zinc-950 text-white p-8 sm:p-12 text-center relative overflow-hidden shadow-lg">

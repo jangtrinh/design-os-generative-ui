@@ -1,5 +1,6 @@
 import type { CatalogRegistry } from "../catalog/types.js";
 import { defaultCatalog } from "../catalog/registry.js";
+import { LayoutTypeSchema } from "./types.js";
 import type {
   ComposeOptions,
   ComposeResult,
@@ -8,23 +9,17 @@ import type {
   UIComponentSpec,
   UISpec,
 } from "./types.js";
-import { LayaAdapter } from "./laya-adapter.js";
+import { DEFAULT_LAYA_ENDPOINT, LayaAdapter, isLoopbackUrl } from "./laya-adapter.js";
 import { JevAdapter } from "./jev-adapter.js";
 
 export class DesignOSComposer {
   private catalog: CatalogRegistry;
-  private laya: LayaAdapter;
   private jev: JevAdapter;
-  private cascadeThreshold: number;
-  private localOnly: boolean;
   private options: ComposeOptions;
 
   constructor(options: ComposeOptions = {}, catalog: CatalogRegistry = defaultCatalog) {
     this.options = options;
     this.catalog = catalog;
-    this.cascadeThreshold = options.cascadeThreshold ?? 0.30;
-    this.localOnly = options.localOnly ?? false;
-    this.laya = new LayaAdapter(options.localEndpoint ?? "http://127.0.0.1:8000/predict");
     this.jev = new JevAdapter();
   }
 
@@ -33,9 +28,20 @@ export class DesignOSComposer {
    */
   async compose(prompt: string, options: Partial<ComposeOptions> = {}): Promise<ComposeResult> {
     const startTime = performance.now();
-    const threshold = options.cascadeThreshold ?? this.cascadeThreshold;
-    const forceCloud = options.forceCloud ?? false;
-    const localOnly = options.localOnly ?? this.localOnly;
+    // A per-call option wins over the constructor. An explicit undefined does not.
+    const threshold = options.cascadeThreshold ?? this.options.cascadeThreshold ?? 0.30;
+    const forceCloud = options.forceCloud ?? this.options.forceCloud ?? false;
+    const localOnly = options.localOnly ?? this.options.localOnly ?? false;
+    const localEndpoint = options.localEndpoint ?? this.options.localEndpoint ?? DEFAULT_LAYA_ENDPOINT;
+    const localTimeoutMs = options.localTimeoutMs ?? this.options.localTimeoutMs ?? 500;
+    const cloudTimeoutMs = options.cloudTimeoutMs ?? this.options.cloudTimeoutMs ?? 3000;
+
+    if (localOnly && !isLoopbackUrl(localEndpoint)) {
+      throw new Error(
+        `localOnly is on, but localEndpoint is not on this machine: ${localEndpoint}. ` +
+          "Use a localhost, 127.x.x.x or [::1] address, or turn localOnly off."
+      );
+    }
 
     // 1. Build Criteria mapping from Catalog for System 1
     const componentCriteria: Record<string, string> = {};
@@ -84,23 +90,21 @@ export class DesignOSComposer {
     // 2. Cascade Layer 1: Local Laya-MLX (<10ms, $0)
     if (!forceCloud) {
       try {
-        const layaResp = await this.laya.predict(
+        const layaResp = await new LayaAdapter(localEndpoint, localOnly ? "error" : "follow").predict(
           {
             state: `User UI Request: "${prompt}"`,
             questions,
           },
-          options.localTimeoutMs ?? 500
+          localTimeoutMs
         );
 
-        if (layaResp?.answers?.primary_widget) {
-          const layaConf = layaResp.answers.primary_widget.confidence ?? 0.5;
-          if (layaConf >= threshold) {
-            // Solved locally by Laya
-            engineUsed = "laya-mlx";
-            confidence = layaConf;
-            escalated = false;
-            answers = layaResp.answers;
-          }
+        const accepted = this.acceptAnswers(layaResp?.answers, 0.5, threshold);
+        if (accepted) {
+          // Solved locally by Laya
+          engineUsed = "laya-mlx";
+          confidence = accepted.confidence;
+          escalated = false;
+          answers = accepted.answers;
         }
       } catch {
         // Fallback to JEV or Deterministic
@@ -115,17 +119,15 @@ export class DesignOSComposer {
             state: `User UI Request: "${prompt}"`,
             questions,
           },
-          options.cloudTimeoutMs ?? 3000
+          cloudTimeoutMs
         );
 
-        if (jevResp?.answers?.primary_widget) {
-          const cloudConf = jevResp.answers.primary_widget.confidence ?? 0.9;
-          if (cloudConf >= threshold) {
-            engineUsed = "jev-cloud";
-            confidence = cloudConf;
-            escalated = true;
-            answers = jevResp.answers;
-          }
+        const accepted = this.acceptAnswers(jevResp?.answers, 0.9, threshold);
+        if (accepted) {
+          engineUsed = "jev-cloud";
+          confidence = accepted.confidence;
+          escalated = true;
+          answers = accepted.answers;
         }
       } catch {
         // Fallback to deterministic
@@ -156,6 +158,27 @@ export class DesignOSComposer {
         localEnforced: localOnly,
         blastRadius: spec.blastRadius ?? "low",
       },
+    };
+  }
+
+  /**
+   * Checks an engine reply before it shapes the spec. Returns null when the widget is not
+   * in the catalog or the confidence is unusable, so the next layer decides instead.
+   */
+  private acceptAnswers(
+    answers: Record<string, any> | undefined,
+    defaultConfidence: number,
+    threshold: number
+  ): { answers: Record<string, any>; confidence: number } | null {
+    const choice: unknown = answers?.primary_widget?.choice;
+    const confidence = answers?.primary_widget?.confidence ?? defaultConfidence;
+    if (typeof choice !== "string" || !Object.hasOwn(this.catalog, choice)) return null;
+    if (!Number.isFinite(confidence) || confidence < threshold) return null;
+
+    const layout = LayoutTypeSchema.safeParse(answers?.layout_topology?.choice);
+    return {
+      confidence,
+      answers: { ...answers, layout_topology: layout.success ? { choice: layout.data } : undefined },
     };
   }
 

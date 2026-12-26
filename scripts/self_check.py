@@ -10,6 +10,8 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 
 REQUIRED_JSON = (
+    "package.json",
+    ".claude-plugin/plugin.json",
     ".claude-plugin/marketplace.json",
     ".codex-plugin/plugin.json",
     ".agents/plugins/marketplace.json",
@@ -32,6 +34,60 @@ REQUIRED_FILES = (
 )
 
 
+BLOCK_MARKERS = {">", "|", ">-", "|-", ">+", "|+"}
+
+
+def frontmatter(text: str) -> dict[str, str]:
+    """Top-level keys of a SKILL.md header, block text included. Empty when there is no closed header."""
+    lines = text.splitlines()
+    if not lines or lines[0].strip() != "---" or "---" not in (line.strip() for line in lines[1:]):
+        return {}
+    fields: dict[str, str] = {}
+    key = ""
+    for line in lines[1:]:
+        if line.strip() == "---":
+            break
+        if line[:1].isspace():
+            fields[key] = f"{fields.get(key, '')} {line.strip()}".strip()
+        elif ":" in line:
+            key, value = (part.strip() for part in line.split(":", 1))
+            fields[key] = "" if value in BLOCK_MARKERS else value.strip("\"'")
+    return fields
+
+
+def check_skill(path: Path) -> list[str]:
+    rel = path.relative_to(ROOT)
+    fields = frontmatter(path.read_text(encoding="utf-8"))
+    if not fields:
+        return [f"{rel} is empty or has no frontmatter, so agents cannot load it"]
+    issues = []
+    if fields.get("name") != path.parent.name:
+        issues.append(f"{rel}: name must be '{path.parent.name}', found '{fields.get('name', '')}'")
+    if not fields.get("description"):
+        issues.append(f"{rel}: description is missing")
+    return issues
+
+
+def entry_files(node: object) -> set[str]:
+    """Every file named under `main`, `types` or `exports`, at any depth."""
+    if isinstance(node, str):
+        return {node}
+    if isinstance(node, dict):
+        return set().union(*(entry_files(value) for value in node.values()))
+    return set()
+
+
+def check_entry_points(package: dict) -> list[str]:
+    targets = entry_files({key: package.get(key) for key in ("main", "types", "exports")})
+    if not targets:
+        return ["package.json declares no entry point"]
+    return [
+        f"package.json points at {target.removeprefix('./')}, which is missing: run 'npm run build'"
+        for target in sorted(targets)
+        if "*" not in target and not (ROOT / target).is_file()
+    ]
+
+
 def main() -> int:
     issues: list[str] = []
     for rel in REQUIRED_JSON:
@@ -43,6 +99,8 @@ def main() -> int:
             data = json.loads(p.read_text(encoding="utf-8"))
             if not isinstance(data, dict):
                 issues.append(f"manifest is not a JSON object: {rel}")
+            elif rel == "package.json":
+                issues.extend(check_entry_points(data))
         except Exception as exc:
             issues.append(f"invalid JSON in {rel}: {exc}")
 
@@ -54,6 +112,8 @@ def main() -> int:
     skills = list((ROOT / "skills").glob("*/SKILL.md")) if (ROOT / "skills").is_dir() else []
     if not skills:
         issues.append("missing skills/<slug>/SKILL.md")
+    for skill in sorted(skills):
+        issues.extend(check_skill(skill))
 
     if issues:
         for item in issues:

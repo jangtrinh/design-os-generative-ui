@@ -9,7 +9,7 @@ export const TrendChartSchema = z.object({
     .array(
       z.object({
         label: z.string(),
-        value: z.number(),
+        value: z.number().finite(),
       })
     )
     .min(3)
@@ -28,10 +28,15 @@ export const TrendChart: React.FC<TrendChartProps> = ({
 }) => {
   if (dataPoints.length === 0) return null;
 
-  const values = dataPoints.map((d) => d.value);
-  const minVal = Math.min(...values);
-  const maxVal = Math.max(...values);
-  const range = maxVal - minVal || 1;
+  // Not Math.min(...values): spreading a long series overflows the call stack.
+  let minVal = Infinity;
+  let maxVal = -Infinity;
+  for (const { value } of dataPoints) {
+    if (value < minVal) minVal = value;
+    if (value > maxVal) maxVal = value;
+  }
+  // Halved so that a series from -1e308 to 1e308 does not overflow to Infinity.
+  const halfRange = maxVal / 2 - minVal / 2 || 1;
 
   const width = 600;
   const height = 180;
@@ -43,7 +48,7 @@ export const TrendChart: React.FC<TrendChartProps> = ({
   // Compute coordinates
   const coords = dataPoints.map((d, i) => {
     const x = paddingX + i * stepX;
-    const y = height - paddingY - ((d.value - minVal) / range) * (height - paddingY * 2);
+    const y = height - paddingY - ((d.value / 2 - minVal / 2) / halfRange) * (height - paddingY * 2);
     return { x, y, ...d };
   });
 
