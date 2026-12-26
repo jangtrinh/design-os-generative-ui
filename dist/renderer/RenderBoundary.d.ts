@@ -30,8 +30,13 @@ export declare class RenderBoundary extends React.Component<RenderBoundaryProps,
     private reported;
     static getDerivedStateFromError(error: unknown): Partial<RenderBoundaryState>;
     static getDerivedStateFromProps({ source, catalog }: RenderBoundaryProps, state: RenderBoundaryState): Partial<RenderBoundaryState> | null;
+    componentDidMount(): void;
     componentDidUpdate(): void;
-    componentDidCatch(error: unknown): void;
+    /**
+     * Once per component and message. A host that builds the spec inline retries on every render,
+     * and reporting the same failure again would loop when onError is a state setter.
+     */
+    private report;
     render(): React.ReactNode;
 }
 export {};

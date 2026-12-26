@@ -78,17 +78,28 @@ export class RenderBoundary extends React.Component<RenderBoundaryProps, RenderB
     return { failed: false, error: null, source, catalog };
   }
 
-  componentDidUpdate(): void {
-    if (!this.state.failed) this.reported = null;
+  componentDidMount(): void {
+    this.report();
   }
 
-  componentDidCatch(error: unknown): void {
-    // A host that builds the spec inline retries on every render. Reporting the same failure
-    // again would loop when onError is a state setter.
-    const message = describeError(error);
-    if (message === this.reported) return;
-    this.reported = message;
-    this.props.onError?.(asError(error));
+  componentDidUpdate(): void {
+    this.report();
+  }
+
+  /**
+   * Once per component and message. A host that builds the spec inline retries on every render,
+   * and reporting the same failure again would loop when onError is a state setter.
+   */
+  private report(): void {
+    const { label, onError } = this.props;
+    if (!this.state.failed) {
+      this.reported = null;
+      return;
+    }
+    const failure = `${label}: ${describeError(this.state.error)}`;
+    if (!onError || failure === this.reported) return;
+    this.reported = failure;
+    onError(asError(this.state.error));
   }
 
   render(): React.ReactNode {

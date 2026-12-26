@@ -65,10 +65,13 @@ test("a board or swarm used directly without its list is empty, not invented", (
 });
 
 test("every catalog sample still renders when passed in full", () => {
+  const errorBox = /Lỗi xác thực|Lỗi hiển thị|Component không tồn tại/;
+  assert.match(render("data_table", {}), errorBox);
+  assert.match(render("no_such_widget", {}), errorBox);
   for (const [id, meta] of Object.entries(defaultCatalog)) {
     const sample = meta.defaultProps as { title?: string; headline?: string };
     const html = render(id, meta.defaultProps);
     assert.ok(html.includes((sample.title ?? sample.headline)!.split("?")[0]), id);
-    assert.ok(!/Lỗi|không tồn tại/.test(html.slice(0, 600)), id);
+    assert.doesNotMatch(html, errorBox, id);
   }
 });

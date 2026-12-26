@@ -87,7 +87,7 @@ test("a corrected spec replaces the error box", async () => {
   assert.doesNotMatch(text(), /boom/);
 });
 
-test("a repaired catalog or a new callback replaces the error box", async () => {
+test("a repaired catalog replaces the error box", async () => {
   const spec = stack({ id: "a", type: "boom", props: { title: "repaired", value: "1" } });
   await show(h(DesignOSRenderer, { catalog: boomCatalog, spec }));
   assert.match(text(), /Lỗi hiển thị/);
@@ -127,6 +127,21 @@ test("a handler added later, and a different component with the same message, ar
   assert.equal(seen.length, 1);
   await show(h(DesignOSRenderer, { catalog: same, spec: stack({ id: "x", type: "b", props: {} }), onError }));
   assert.equal(seen.length, 2);
+});
+
+test("a component that throws is reported to a late handler, and again when its type changes", async () => {
+  const catalog = { a: boomCatalog.boom, b: boomCatalog.boom } as any;
+  const spec = (type: string) => stack({ id: "x", type, props: { title: "t", value: "1" } });
+  const seen: string[] = [];
+  const onError = (e: Error) => seen.push(e.message);
+  const first = spec("a");
+  await show(h(DesignOSRenderer, { catalog, spec: first }));
+  await show(h(DesignOSRenderer, { catalog, spec: first, onError }));
+  assert.deepEqual(seen, ["boom"], "same spec, handler added");
+  await show(h(DesignOSRenderer, { catalog, spec: spec("a"), onError }));
+  assert.deepEqual(seen, ["boom"], "same failure again");
+  await show(h(DesignOSRenderer, { catalog, spec: spec("b"), onError }));
+  assert.deepEqual(seen, ["boom", "boom"], "another component");
 });
 
 test("components that share an id are all shown, and leave nothing behind", async () => {
