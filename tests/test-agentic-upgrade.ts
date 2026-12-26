@@ -1,3 +1,4 @@
+import "./offline.js";
 import * as React from "react";
 import { renderToString } from "react-dom/server";
 import { DesignOSComposer } from "../src/engine/composer.js";

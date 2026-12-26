@@ -1,3 +1,4 @@
+import "./offline.js";
 import { defaultCatalog } from "../src/catalog/registry.js";
 import { DesignOSComposer } from "../src/engine/composer.js";
 import { z } from "zod";
