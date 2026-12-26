@@ -9,23 +9,17 @@ import type {
   UIComponentSpec,
   UISpec,
 } from "./types.js";
-import { LayaAdapter } from "./laya-adapter.js";
+import { DEFAULT_LAYA_ENDPOINT, LayaAdapter, isLoopbackUrl } from "./laya-adapter.js";
 import { JevAdapter } from "./jev-adapter.js";
 
 export class DesignOSComposer {
   private catalog: CatalogRegistry;
-  private laya: LayaAdapter;
   private jev: JevAdapter;
-  private cascadeThreshold: number;
-  private localOnly: boolean;
   private options: ComposeOptions;
 
   constructor(options: ComposeOptions = {}, catalog: CatalogRegistry = defaultCatalog) {
     this.options = options;
     this.catalog = catalog;
-    this.cascadeThreshold = options.cascadeThreshold ?? 0.30;
-    this.localOnly = options.localOnly ?? false;
-    this.laya = new LayaAdapter(options.localEndpoint ?? "http://127.0.0.1:8000/predict");
     this.jev = new JevAdapter();
   }
 
@@ -34,9 +28,20 @@ export class DesignOSComposer {
    */
   async compose(prompt: string, options: Partial<ComposeOptions> = {}): Promise<ComposeResult> {
     const startTime = performance.now();
-    const threshold = options.cascadeThreshold ?? this.cascadeThreshold;
-    const forceCloud = options.forceCloud ?? false;
-    const localOnly = options.localOnly ?? this.localOnly;
+    // A per-call option wins over the constructor. An explicit undefined does not.
+    const threshold = options.cascadeThreshold ?? this.options.cascadeThreshold ?? 0.30;
+    const forceCloud = options.forceCloud ?? this.options.forceCloud ?? false;
+    const localOnly = options.localOnly ?? this.options.localOnly ?? false;
+    const localEndpoint = options.localEndpoint ?? this.options.localEndpoint ?? DEFAULT_LAYA_ENDPOINT;
+    const localTimeoutMs = options.localTimeoutMs ?? this.options.localTimeoutMs ?? 500;
+    const cloudTimeoutMs = options.cloudTimeoutMs ?? this.options.cloudTimeoutMs ?? 3000;
+
+    if (localOnly && !isLoopbackUrl(localEndpoint)) {
+      throw new Error(
+        `localOnly is on, but localEndpoint is not on this machine: ${localEndpoint}. ` +
+          "Use a localhost, 127.x.x.x or [::1] address, or turn localOnly off."
+      );
+    }
 
     // 1. Build Criteria mapping from Catalog for System 1
     const componentCriteria: Record<string, string> = {};
@@ -85,12 +90,12 @@ export class DesignOSComposer {
     // 2. Cascade Layer 1: Local Laya-MLX (<10ms, $0)
     if (!forceCloud) {
       try {
-        const layaResp = await this.laya.predict(
+        const layaResp = await new LayaAdapter(localEndpoint).predict(
           {
             state: `User UI Request: "${prompt}"`,
             questions,
           },
-          options.localTimeoutMs ?? 500
+          localTimeoutMs
         );
 
         const accepted = this.acceptAnswers(layaResp?.answers, 0.5, threshold);
@@ -114,7 +119,7 @@ export class DesignOSComposer {
             state: `User UI Request: "${prompt}"`,
             questions,
           },
-          options.cloudTimeoutMs ?? 3000
+          cloudTimeoutMs
         );
 
         const accepted = this.acceptAnswers(jevResp?.answers, 0.9, threshold);

@@ -15,6 +15,9 @@ export interface LayaPredictResponse {
         probabilities?: Record<string, number>;
     }>;
 }
+export declare const DEFAULT_LAYA_ENDPOINT = "http://127.0.0.1:8000/predict";
+/** True when a URL can only reach the machine this code runs on. */
+export declare function isLoopbackUrl(url: string): boolean;
 export declare class LayaAdapter {
     private endpoint;
     constructor(endpoint?: string);

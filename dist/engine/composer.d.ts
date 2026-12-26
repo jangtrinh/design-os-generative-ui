@@ -2,10 +2,7 @@ import type { CatalogRegistry } from "../catalog/types.js";
 import type { ComposeOptions, ComposeResult } from "./types.js";
 export declare class DesignOSComposer {
     private catalog;
-    private laya;
     private jev;
-    private cascadeThreshold;
-    private localOnly;
     private options;
     constructor(options?: ComposeOptions, catalog?: CatalogRegistry);
     /**
