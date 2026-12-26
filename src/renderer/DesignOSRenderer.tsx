@@ -38,14 +38,14 @@ const SpecView: React.FC<DesignOSRendererProps> = ({
     );
   }
 
-  const seen = new Map<string, number>();
+  const usedKeys = new Set(["metrics-grid-row"]);
   const items = listed.map((entry, index) => {
     const comp = asComponent(entry);
     // React leaves stale cards on screen when two siblings share a key.
     const id = typeof comp.id === "string" ? comp.id : `#${index}`;
-    const repeat = seen.get(id) ?? 0;
-    seen.set(id, repeat + 1);
-    const key = repeat === 0 ? id : `${id}#${repeat}`;
+    let key = id;
+    for (let n = 1; usedKeys.has(key); n++) key = `${id}#${n}`;
+    usedKeys.add(key);
     return {
       type: comp.type,
       node: (

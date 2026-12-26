@@ -95,6 +95,12 @@ test("components that share an id are all shown, and leave nothing behind", asyn
   assert.match(text(), /four.*five/);
 });
 
+test("a made-up key never collides with a real id", async () => {
+  await show(h(DesignOSRenderer, { spec: stack(card("m", "one"), card("m", "two"), card("m#1", "three")) }));
+  await show(h(DesignOSRenderer, { spec: stack(card("z", "four")) }));
+  assert.doesNotMatch(text(), /one|two|three/);
+});
+
 test("typed text and focus survive a spec update", async () => {
   const table = (n: number) => stack({ id: "t", type: "data_table", props: { title: "t", columns: [{ key: "k", label: "K" }], rows: Array.from({ length: n }, (_, i) => ({ k: `row${i}` })) } });
   await show(h(DesignOSRenderer, { spec: table(2) }));

@@ -12,14 +12,15 @@ const SpecView = ({ spec, catalog = defaultCatalog, className = "", onError, }) 
     if (!Array.isArray(listed) || listed.length === 0) {
         return (_jsx("div", { className: "rounded-xl border border-dashed border-zinc-300 dark:border-zinc-800 p-8 text-center text-zinc-400 text-xs", children: "Ch\u01B0a c\u00F3 c\u1EA5u h\u00ECnh giao di\u1EC7n (Empty UI Spec)." }));
     }
-    const seen = new Map();
+    const usedKeys = new Set(["metrics-grid-row"]);
     const items = listed.map((entry, index) => {
         const comp = asComponent(entry);
         // React leaves stale cards on screen when two siblings share a key.
         const id = typeof comp.id === "string" ? comp.id : `#${index}`;
-        const repeat = seen.get(id) ?? 0;
-        seen.set(id, repeat + 1);
-        const key = repeat === 0 ? id : `${id}#${repeat}`;
+        let key = id;
+        for (let n = 1; usedKeys.has(key); n++)
+            key = `${id}#${n}`;
+        usedKeys.add(key);
         return {
             type: comp.type,
             node: (_jsx(RenderBoundary, { source: comp, label: typeName(comp.type), onError: onError, children: _jsx(CatalogItem, { comp: comp, catalog: catalog, onError: onError }) }, key)),
