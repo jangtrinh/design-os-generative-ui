@@ -7,7 +7,7 @@ export const TrendChartSchema = z.object({
     dataPoints: z
         .array(z.object({
         label: z.string(),
-        value: z.number(),
+        value: z.number().finite(),
     }))
         .min(3)
         .describe("Dữ liệu các điểm mốc"),
@@ -16,9 +16,15 @@ export const TrendChartSchema = z.object({
 export const TrendChart = ({ title, subtitle, chartType = "line", dataPoints = [], color = "zinc", }) => {
     if (dataPoints.length === 0)
         return null;
-    const values = dataPoints.map((d) => d.value);
-    const minVal = Math.min(...values);
-    const maxVal = Math.max(...values);
+    // Not Math.min(...values): spreading a long series overflows the call stack.
+    let minVal = Infinity;
+    let maxVal = -Infinity;
+    for (const { value } of dataPoints) {
+        if (value < minVal)
+            minVal = value;
+        if (value > maxVal)
+            maxVal = value;
+    }
     const range = maxVal - minVal || 1;
     const width = 600;
     const height = 180;

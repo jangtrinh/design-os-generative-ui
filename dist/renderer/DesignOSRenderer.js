@@ -1,56 +1,76 @@
 import { jsx as _jsx, jsxs as _jsxs } from "react/jsx-runtime";
 import { defaultCatalog } from "../catalog/registry.js";
 import { LayoutContainer } from "./LayoutContainer.js";
+import { RenderBoundary, ErrorBox, describeError, useReportError } from "./RenderBoundary.js";
 import { AlertCircle } from "lucide-react";
-export const DesignOSRenderer = ({ spec, catalog = defaultCatalog, className = "", onError, }) => {
-    if (!spec || !spec.components || spec.components.length === 0) {
+export const DesignOSRenderer = (props) => (_jsx(RenderBoundary, { source: props.spec, label: "spec", onError: props.onError, children: _jsx(SpecView, { ...props }) }));
+const SpecView = ({ spec, catalog = defaultCatalog, className = "", onError, }) => {
+    // The spec often comes straight from a model, so its shape is checked and not assumed.
+    const listed = spec?.components;
+    const malformed = listed != null && !Array.isArray(listed);
+    useReportError(malformed ? new Error("spec.components must be an array") : null, onError);
+    if (!Array.isArray(listed) || listed.length === 0) {
         return (_jsx("div", { className: "rounded-xl border border-dashed border-zinc-300 dark:border-zinc-800 p-8 text-center text-zinc-400 text-xs", children: "Ch\u01B0a c\u00F3 c\u1EA5u h\u00ECnh giao di\u1EC7n (Empty UI Spec)." }));
     }
+    const seen = new Map();
+    const items = listed.map((entry, index) => {
+        const comp = asComponent(entry);
+        // React leaves stale cards on screen when two siblings share a key.
+        const id = typeof comp.id === "string" ? comp.id : `#${index}`;
+        const repeat = seen.get(id) ?? 0;
+        seen.set(id, repeat + 1);
+        const key = repeat === 0 ? id : `${id}#${repeat}`;
+        return {
+            type: comp.type,
+            node: (_jsx(RenderBoundary, { source: comp, label: typeName(comp.type), onError: onError, children: _jsx(CatalogItem, { comp: comp, catalog: catalog, onError: onError }) }, key)),
+        };
+    });
     // Group metrics in dashboard layout
     const isDashboard = spec.layout === "dashboard";
-    const metricComponents = spec.components.filter((c) => c.type === "metric_card");
-    const otherComponents = spec.components.filter((c) => c.type !== "metric_card");
-    const renderedElements = [];
-    if (isDashboard && metricComponents.length > 0) {
-        // Render top 3-column metric grid
-        renderedElements.push(_jsx("div", { className: "grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 w-full", children: metricComponents.map((comp) => renderComponent(comp, catalog, onError)) }, "metrics-grid-row"));
-        // Render remaining charts, tables, alerts
-        otherComponents.forEach((comp) => {
-            renderedElements.push(renderComponent(comp, catalog, onError));
-        });
-    }
-    else {
-        // Standard rendering
-        spec.components.forEach((comp) => {
-            renderedElements.push(renderComponent(comp, catalog, onError));
-        });
-    }
+    const metrics = items.filter((item) => item.type === "metric_card");
+    const renderedElements = isDashboard && metrics.length > 0
+        ? [
+            // Top 3-column metric grid, then the remaining charts, tables and alerts
+            _jsx("div", { className: "grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 w-full", children: metrics.map((item) => item.node) }, "metrics-grid-row"),
+            ...items.filter((item) => item.type !== "metric_card").map((item) => item.node),
+        ]
+        : items.map((item) => item.node);
     return (_jsx("div", { className: `w-full ${className}`, children: _jsx(LayoutContainer, { layout: spec.layout, title: spec.title, description: spec.description, children: renderedElements }) }));
 };
-function describeError(err) {
-    // Checked by shape: a custom catalog may bring its own copy of zod.
-    if (Array.isArray(err?.issues)) {
-        return err.issues.map((i) => `${i.path.join(".") || "props"}: ${i.message}`).join("; ");
-    }
-    return err instanceof Error ? err.message : String(err);
+function asComponent(entry) {
+    return typeof entry === "object" && entry !== null ? entry : { type: entry };
 }
-function renderComponent(comp, catalog, onError) {
-    const meta = catalog[comp.type];
+function typeName(type) {
+    return typeof type === "string" ? type : JSON.stringify(type) ?? "undefined";
+}
+const CatalogItem = ({ comp, catalog, onError }) => {
+    const type = comp.type;
+    let meta;
+    if (typeof type === "string" && Object.hasOwn(catalog, type))
+        meta = catalog[type];
+    let error = null;
+    let validatedProps = {};
     if (!meta) {
-        return (_jsxs("div", { className: "rounded-lg border border-amber-300 dark:border-amber-800 bg-amber-50 dark:bg-amber-950/30 p-3 text-xs text-amber-800 dark:text-amber-200 flex items-center gap-2", children: [_jsx(AlertCircle, { className: "w-4 h-4 shrink-0 text-amber-600" }), _jsxs("span", { children: ["Component kh\u00F4ng t\u1ED3n t\u1EA1i trong Catalog: ", _jsx("strong", { children: comp.type })] })] }, comp.id));
+        error = new Error(`Component type is not in the catalog: ${typeName(type)}`);
     }
-    // Type-safe Zod validation
-    try {
-        // defaultProps is sample content for the composer. Merging it here would show
-        // invented figures wherever the spec leaves a field out.
-        const validatedProps = meta.schema.parse(comp.props ?? {});
-        const Component = meta.component;
-        return _jsx(Component, { ...validatedProps }, comp.id);
+    else {
+        try {
+            // defaultProps is sample content for the composer. Merging it here would show
+            // invented figures wherever the spec leaves a field out.
+            validatedProps = meta.schema.parse(comp.props ?? {});
+        }
+        catch (err) {
+            error = err;
+        }
     }
-    catch (err) {
-        if (onError)
-            onError(err);
-        return (_jsxs("div", { className: "rounded-lg border border-rose-300 dark:border-rose-900 bg-rose-50 dark:bg-rose-950/30 p-3 text-xs text-rose-800 dark:text-rose-200 flex items-center gap-2", children: [_jsx(AlertCircle, { className: "w-4 h-4 shrink-0 text-rose-600" }), _jsxs("span", { children: ["L\u1ED7i x\u00E1c th\u1EF1c Zod Schema [", comp.type, "]: ", describeError(err)] })] }, comp.id));
+    useReportError(error, onError);
+    if (!meta) {
+        return (_jsxs("div", { className: "rounded-lg border border-amber-300 dark:border-amber-800 bg-amber-50 dark:bg-amber-950/30 p-3 text-xs text-amber-800 dark:text-amber-200 flex items-center gap-2", children: [_jsx(AlertCircle, { className: "w-4 h-4 shrink-0 text-amber-600" }), _jsxs("span", { children: ["Component kh\u00F4ng t\u1ED3n t\u1EA1i trong Catalog: ", _jsx("strong", { children: typeName(type) })] })] }));
     }
-}
+    if (error) {
+        return (_jsxs(ErrorBox, { children: ["L\u1ED7i x\u00E1c th\u1EF1c Zod Schema [", typeName(type), "]: ", describeError(error)] }));
+    }
+    const Component = meta.component;
+    return _jsx(Component, { ...validatedProps });
+};
 //# sourceMappingURL=DesignOSRenderer.js.map

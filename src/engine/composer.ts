@@ -1,5 +1,6 @@
 import type { CatalogRegistry } from "../catalog/types.js";
 import { defaultCatalog } from "../catalog/registry.js";
+import { LayoutTypeSchema } from "./types.js";
 import type {
   ComposeOptions,
   ComposeResult,
@@ -92,15 +93,13 @@ export class DesignOSComposer {
           options.localTimeoutMs ?? 500
         );
 
-        if (layaResp?.answers?.primary_widget) {
-          const layaConf = layaResp.answers.primary_widget.confidence ?? 0.5;
-          if (layaConf >= threshold) {
-            // Solved locally by Laya
-            engineUsed = "laya-mlx";
-            confidence = layaConf;
-            escalated = false;
-            answers = layaResp.answers;
-          }
+        const accepted = this.acceptAnswers(layaResp?.answers, 0.5, threshold);
+        if (accepted) {
+          // Solved locally by Laya
+          engineUsed = "laya-mlx";
+          confidence = accepted.confidence;
+          escalated = false;
+          answers = accepted.answers;
         }
       } catch {
         // Fallback to JEV or Deterministic
@@ -118,14 +117,12 @@ export class DesignOSComposer {
           options.cloudTimeoutMs ?? 3000
         );
 
-        if (jevResp?.answers?.primary_widget) {
-          const cloudConf = jevResp.answers.primary_widget.confidence ?? 0.9;
-          if (cloudConf >= threshold) {
-            engineUsed = "jev-cloud";
-            confidence = cloudConf;
-            escalated = true;
-            answers = jevResp.answers;
-          }
+        const accepted = this.acceptAnswers(jevResp?.answers, 0.9, threshold);
+        if (accepted) {
+          engineUsed = "jev-cloud";
+          confidence = accepted.confidence;
+          escalated = true;
+          answers = accepted.answers;
         }
       } catch {
         // Fallback to deterministic
@@ -156,6 +153,27 @@ export class DesignOSComposer {
         localEnforced: localOnly,
         blastRadius: spec.blastRadius ?? "low",
       },
+    };
+  }
+
+  /**
+   * Checks an engine reply before it shapes the spec. Returns null when the widget is not
+   * in the catalog or the confidence is unusable, so the next layer decides instead.
+   */
+  private acceptAnswers(
+    answers: Record<string, any> | undefined,
+    defaultConfidence: number,
+    threshold: number
+  ): { answers: Record<string, any>; confidence: number } | null {
+    const choice: unknown = answers?.primary_widget?.choice;
+    const confidence = answers?.primary_widget?.confidence ?? defaultConfidence;
+    if (typeof choice !== "string" || !Object.hasOwn(this.catalog, choice)) return null;
+    if (!Number.isFinite(confidence) || confidence < threshold) return null;
+
+    const layout = LayoutTypeSchema.safeParse(answers?.layout_topology?.choice);
+    return {
+      confidence,
+      answers: { ...answers, layout_topology: layout.success ? { choice: layout.data } : undefined },
     };
   }
 
