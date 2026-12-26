@@ -88,8 +88,19 @@ def check_entry_points(package: dict) -> list[str]:
     ]
 
 
+def check_versions(manifests: dict[str, dict]) -> list[str]:
+    """The package owns the version. A manifest that states one must state the same."""
+    expected = manifests.get("package.json", {}).get("version")
+    return [
+        f"{rel} says version {data['version']}, package.json says {expected}"
+        for rel, data in manifests.items()
+        if "version" in data and data["version"] != expected
+    ]
+
+
 def main() -> int:
     issues: list[str] = []
+    manifests: dict[str, dict] = {}
     for rel in REQUIRED_JSON:
         p = ROOT / rel
         if not p.is_file():
@@ -99,10 +110,15 @@ def main() -> int:
             data = json.loads(p.read_text(encoding="utf-8"))
             if not isinstance(data, dict):
                 issues.append(f"manifest is not a JSON object: {rel}")
-            elif rel == "package.json":
+                continue
+            manifests[rel] = data
+            if rel == "package.json":
                 issues.extend(check_entry_points(data))
         except Exception as exc:
             issues.append(f"invalid JSON in {rel}: {exc}")
+
+    if "package.json" in manifests:
+        issues.extend(check_versions(manifests))
 
     for rel in REQUIRED_FILES:
         p = ROOT / rel

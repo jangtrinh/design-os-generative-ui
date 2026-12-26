@@ -1,7 +1,7 @@
 {
   "name": "design-os-generative-ui",
-  "description": "Stream-first interactive visual runtime for AI agents — 60fps `morphdom` DOM reconciliation, streaming HTML sanitizer, and WebGL/Canvas widget bridge.",
-  "version": "1.0.0",
+  "description": "React library that turns a prompt into a screen built only from your approved components: a JSON spec, checked with Zod, rendered with React.",
+  "version": "0.1.0",
   "author": {
     "name": "Jang Trinh",
     "url": "https://github.com/jangtrinh"
@@ -11,18 +11,18 @@
   "license": "LicenseRef-PolyForm-Shield-1.0.0",
   "keywords": [
     "generative-ui",
-    "morphdom",
-    "streaming-html",
-    "claude-artifacts",
-    "webgl",
+    "react",
+    "zod",
+    "component-catalog",
+    "json-ui",
     "ai-agents",
     "design-os"
   ],
   "skills": "./skills/",
   "interface": {
     "displayName": "DESIGN:OS Generative UI",
-    "shortDescription": "Stream-first interactive visual runtime for AI agents — 60fps `morphdom` DOM reconciliation, streaming HTML sanitizer, and WebGL/Canvas widget bridge.",
-    "longDescription": "Render live-streaming interactive calculators, 3D scenes, charts, and explorable explanations inside Claude Artifacts, ChatGPT Canvas, Gemini, and custom agent webviews with zero flicker.",
+    "shortDescription": "React library that turns a prompt into a screen built only from your approved components: a JSON spec, checked with Zod, rendered with React.",
+    "longDescription": "Teaches your coding agent to use the design-os-generative-ui React package: compose a screen from a prompt, replace the sample data with real data, add catalog widgets, and handle action events safely.",
     "developerName": "DESIGN:OS",
     "category": "Developer Tools",
     "capabilities": [
@@ -32,9 +32,9 @@
     "websiteURL": "https://jangtrinh.github.io/design-os-generative-ui/",
     "privacyPolicyURL": "https://github.com/jangtrinh/design-os-generative-ui/blob/main/PRIVACY.md",
     "defaultPrompt": [
-      "Build a stream-safe interactive compound-interest and Monte Carlo simulator widget using DesignOSBridge and Chart.js.",
-      "Wrap our LLM token stream in createStreamRenderer so incomplete HTML tags reconcile at 60fps via morphdom without resetting canvas state.",
-      "Audit this generative UI widget against the DESIGN:OS interactive widget guidelines (zero raw emojis, dark-mode adaptive tokens, and XSS sanitization)."
+      "Add a revenue screen with design-os-generative-ui. Compose it with localOnly and fill it from our orders API.",
+      "Add a shipment widget to our design-os-generative-ui catalog, with a Zod schema and a sample.",
+      "Review how we handle design-os-generative-ui action events. Check that every action id and permission is verified on the server."
     ],
     "brandColor": "#202020",
     "logo": "./docs/images/cover.png"

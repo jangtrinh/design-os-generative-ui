@@ -1,9 +1,12 @@
+"use client";
 import { jsx as _jsx, jsxs as _jsxs } from "react/jsx-runtime";
 import { defaultCatalog } from "../catalog/registry.js";
 import { LayoutContainer } from "./LayoutContainer.js";
 import { RenderBoundary, ErrorBox, describeError, useReportError } from "./RenderBoundary.js";
+import { uniqueKeys } from "../unique-keys.js";
 import { AlertCircle } from "lucide-react";
 export const DesignOSRenderer = (props) => (_jsx(RenderBoundary, { source: props.spec, catalog: props.catalog, label: "spec", onError: props.onError, children: _jsx(SpecView, { ...props }) }));
+const METRICS_ROW = "metrics-grid-row";
 const SpecView = ({ spec, catalog = defaultCatalog, className = "", onError, }) => {
     // The spec often comes straight from a model, so its shape is checked and not assumed.
     const listed = spec?.components;
@@ -16,18 +19,12 @@ const SpecView = ({ spec, catalog = defaultCatalog, className = "", onError, }) 
     if (!Array.isArray(listed) || listed.length === 0) {
         return (_jsx("div", { className: "rounded-xl border border-dashed border-zinc-300 dark:border-zinc-800 p-8 text-center text-zinc-400 text-xs", children: "Ch\u01B0a c\u00F3 c\u1EA5u h\u00ECnh giao di\u1EC7n (Empty UI Spec)." }));
     }
-    const usedKeys = new Set(["metrics-grid-row"]);
-    const items = listed.map((entry, index) => {
-        const comp = asComponent(entry);
-        // React leaves stale cards on screen when two siblings share a key.
-        const id = typeof comp.id === "string" ? comp.id : `#${index}`;
-        let key = id;
-        for (let n = 1; usedKeys.has(key); n++)
-            key = `${id}#${n}`;
-        usedKeys.add(key);
+    const comps = listed.map(asComponent);
+    const keys = uniqueKeys(comps.map((comp, index) => (typeof comp.id === "string" ? comp.id : `#${index}`)), [METRICS_ROW]);
+    const items = comps.map((comp, index) => {
         return {
             type: comp.type,
-            node: (_jsx(RenderBoundary, { source: entry, catalog: catalog, label: typeName(comp.type), onError: onError, children: _jsx(CatalogItem, { comp: comp, catalog: catalog, onError: onError }) }, key)),
+            node: (_jsx(RenderBoundary, { source: listed[index], catalog: catalog, label: typeName(comp.type), onError: onError, children: _jsx(CatalogItem, { comp: comp, catalog: catalog, onError: onError }) }, keys[index])),
         };
     });
     // Group metrics in dashboard layout
@@ -36,7 +33,7 @@ const SpecView = ({ spec, catalog = defaultCatalog, className = "", onError, }) 
     const renderedElements = isDashboard && metrics.length > 0
         ? [
             // Top 3-column metric grid, then the remaining charts, tables and alerts
-            _jsx("div", { className: "grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 w-full", children: metrics.map((item) => item.node) }, "metrics-grid-row"),
+            _jsx("div", { className: "grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 w-full", children: metrics.map((item) => item.node) }, METRICS_ROW),
             ...items.filter((item) => item.type !== "metric_card").map((item) => item.node),
         ]
         : items.map((item) => item.node);

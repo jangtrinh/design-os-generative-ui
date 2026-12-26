@@ -1,6 +1,8 @@
 import * as React from "react";
 import { z } from "zod";
 import { ActionContractSchema } from "../types.js";
+import { withImpact } from "../impact.js";
+import { uniqueKeys } from "../../unique-keys.js";
 import { dispatchDesignOSAction } from "../../engine/events.js";
 
 export const AgentStatusSchema = z.enum(["running", "idle", "waiting_approval", "error", "completed"]);
@@ -128,9 +130,11 @@ export const SwarmMissionControl: React.FC<SwarmMissionControlProps> = (props) =
     totalTasksCompleted,
     agents = [],
     rootCauseAlert,
-    actions,
     onAction,
   } = props;
+  const actions = (props.actions ?? []).map(withImpact);
+  const agentKeys = uniqueKeys(agents.map((agent) => agent.id));
+  const actionKeys = uniqueKeys(actions.map((action) => action.id));
 
   const handleActionClick = (action: z.infer<typeof ActionContractSchema>) => {
     // 1. Dispatch custom event on window for cross-framework subscribers
@@ -199,9 +203,9 @@ export const SwarmMissionControl: React.FC<SwarmMissionControlProps> = (props) =
 
       {/* Multi-Agent Swarm Status Cards Grid */}
       <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
-        {agents.map((agent) => (
+        {agents.map((agent, i) => (
           <div
-            key={agent.id}
+            key={agentKeys[i]}
             className="rounded-xl border border-zinc-800/80 bg-zinc-900/60 p-4 space-y-2 hover:border-zinc-700 transition-colors"
           >
             <div className="flex items-center justify-between">
@@ -226,13 +230,13 @@ export const SwarmMissionControl: React.FC<SwarmMissionControlProps> = (props) =
       </div>
 
       {/* Action Contracts Execution Toolbar */}
-      {actions && actions.length > 0 && (
+      {actions.length > 0 && (
         <div className="border-t border-zinc-800 pt-4 flex flex-wrap items-center justify-between gap-3">
           <span className="text-xs text-zinc-400">
             Hợp đồng hành động (Action Contracts):
           </span>
           <div className="flex flex-wrap gap-2">
-            {actions.map((act) => {
+            {actions.map((act, i) => {
               const variantStyles = {
                 primary: "bg-white text-zinc-950 hover:bg-zinc-200 font-semibold",
                 secondary: "bg-zinc-800 text-zinc-200 hover:bg-zinc-700",
@@ -242,7 +246,7 @@ export const SwarmMissionControl: React.FC<SwarmMissionControlProps> = (props) =
 
               return (
                 <button
-                  key={act.id}
+                  key={actionKeys[i]}
                   type="button"
                   onClick={() => handleActionClick(act)}
                   className={`px-3.5 py-1.5 rounded-lg text-xs transition-all active:scale-95 shadow-sm ${variantStyles}`}

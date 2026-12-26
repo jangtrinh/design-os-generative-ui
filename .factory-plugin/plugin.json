@@ -1,7 +1,7 @@
 {
   "name": "design-os-generative-ui",
-  "description": "Stream-first interactive visual runtime for AI agents — 60fps `morphdom` DOM reconciliation, streaming HTML sanitizer, and WebGL/Canvas widget bridge.",
-  "version": "1.0.0",
+  "description": "React library that turns a prompt into a screen built only from your approved components: a JSON spec, checked with Zod, rendered with React.",
+  "version": "0.1.0",
   "author": {
     "name": "Jang Trinh",
     "url": "https://github.com/jangtrinh"
@@ -11,10 +11,10 @@
   "license": "LicenseRef-PolyForm-Shield-1.0.0",
   "keywords": [
     "generative-ui",
-    "morphdom",
-    "streaming-html",
-    "claude-artifacts",
-    "webgl",
+    "react",
+    "zod",
+    "component-catalog",
+    "json-ui",
     "ai-agents",
     "design-os"
   ]

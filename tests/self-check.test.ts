@@ -46,6 +46,10 @@ const broken: [string, RegExp, (at: (rel: string) => string) => void][] = [
   ["a skill with an empty block description", /description/, (at) => writeFileSync(at(SKILL), "---\nname: design-os-generative-ui\ndescription: >\n---\n")],
   ["a skill whose name is not its folder", /name/, (at) => writeFileSync(at(SKILL), "---\nname: other\ndescription: d\n---\n")],
   ["a missing package.json", /package\.json/, (at) => rmSync(at("package.json"))],
+  ["a manifest version that is not the package version", /\.codex-plugin\/plugin\.json.*9\.9\.9/, (at) => {
+    const manifest = JSON.parse(readFileSync(at(".codex-plugin/plugin.json"), "utf8"));
+    writeFileSync(at(".codex-plugin/plugin.json"), JSON.stringify({ ...manifest, version: "9.9.9" }));
+  }],
   ["a missing build", /dist\/index\.js/, (at) => rmSync(at("dist"), { recursive: true })],
 ];
 

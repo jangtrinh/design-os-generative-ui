@@ -1,11 +1,11 @@
 # DESIGN:OS Generative UI (`design-os-generative-ui`)
 
-**Stream-first interactive visual runtime for AI agents — 60fps `morphdom` DOM reconciliation, streaming HTML sanitizer, and WebGL/Canvas widget bridge.**
+**Turn a sentence into a React screen built only from components you approved.**
 
-Render live-streaming interactive calculators, 3D scenes, charts, and explorable explanations inside Claude Artifacts, ChatGPT Canvas, Gemini, and custom agent webviews with zero flicker.
+You pass a prompt. The library picks widgets from a catalog, returns a small JSON spec, checks every widget's props with Zod, and renders the result with React. No model writes HTML, JSX or CSS, so the screen always uses your components.
 
 <p align="center">
-  <img src="docs/images/cover.png" alt="DESIGN:OS Generative UI — 2:1 Axonometric Technical Architecture" width="840">
+  <img src="docs/images/cover.png" alt="Line drawing of a control panel with a button, a toggle and a rocker switch" width="840">
 </p>
 
 <p align="center">
@@ -17,83 +17,267 @@ Render live-streaming interactive calculators, 3D scenes, charts, and explorable
 </p>
 
 <p align="center">
-  <a href="#quickstart">Quickstart</a> · <a href="#what-it-makes">What it makes</a> · <a href="#installation">Install</a> · <a href="#how-it-works">How it works</a> · <a href="#commands--diagnostics">Commands</a> · <a href="#quality-bar--limitations">Limits</a>
+  <a href="#quickstart">Quickstart</a> · <a href="#replace-the-sample-data">Real data</a> · <a href="#how-it-works">How it works</a> · <a href="#catalog">Catalog</a> · <a href="#install-the-agent-skill">Agent skill</a> · <a href="#limits">Limits</a>
 </p>
 
 ---
 
 ## Why this exists
 
-Naively setting `innerHTML` on an LLM token stream causes severe layout thrashing, destroys active `<canvas>` / `<input>` state on every chunk, and opens XSS vectors. **`design-os-generative-ui`** provides a stream-healer, sanitizer, and 60fps `morphdom` reconciler (`createStreamRenderer` + `DesignOSBridge`) purpose-built for AI agent artifacts.
+Many generative UI tools ask a language model to write markup. The output can be slow, can break your layout, and has to be treated as untrusted code. This library asks a model for one thing only: which widget and which layout fit the prompt.
 
-| Dimension | Generic AI / Manual Workflow | DESIGN:OS Generative UI (`DESIGN:OS`) |
+| Question | When a model writes markup | With this library |
 | :--- | :--- | :--- |
-| **Streaming DOM Updates** | `element.innerHTML = chunk` flashes white and resets inputs on every token | 60fps `morphdom` diffing that preserves `<canvas>`, WebGL, and focused input state |
-| **Incomplete Tag Healing** | Broken layout while `<svg>` or `<table>` tags are mid-stream | Deterministic tag auto-healing and script execution deferral until stream completion |
-| **Security & XSS** | Unsanitized LLM output executing inline `onerror=` payloads | Strict streaming sanitizer stripping dangerous attributes and untrusted scripts |
-| **Host Communication** | Isolated iframes that cannot send user actions back to the agent | Bidirectional `DesignOSBridge` (`sendPrompt`, state sync, theme adaptation) |
-| **Privacy & Telemetry** | Opaque cloud telemetry or unverified third-party APIs | **Zero telemetry** — 100% local execution ([`PRIVACY.md`](PRIVACY.md) audited) |
+| What does the model return? | HTML or JSX | The id of a widget in your catalog and a layout name |
+| What if the answer is wrong? | The page can break | The next layer decides, or an error box names the bad field |
+| Whose components appear? | Whatever the model writes | Yours |
+| Where do the figures come from? | The model may invent them | **Your app.** The spec holds sample data until you replace it |
 
 ---
 
 ## Quickstart
 
-### 1. Install the plugin or CLI
+You need React 18 or 19 and Tailwind CSS in your app. The form in step 2 needs React 19. The package is installed from GitHub; it is not on npm.
 
-**In Claude Code:**
+```bash
+npm install github:jangtrinh/design-os-generative-ui
+```
+
+The widgets are styled with Tailwind classes, so Tailwind has to scan the package. With Tailwind 4, add this line to your main CSS file and adjust the path to your `node_modules`:
+
+```css
+@source "../node_modules/design-os-generative-ui/dist";
+```
+
+With Tailwind 3, add `"./node_modules/design-os-generative-ui/dist/**/*.js"` to `content`.
+
+The widgets follow dark mode through Tailwind's `dark:` classes, but they do not paint the page. If your app supports dark mode, give the page a dark background too, or the screen title is white on white.
+
+**1. Compose on the server.** This Next.js server action turns a prompt into a spec:
+
+```ts
+// app/actions.ts
+"use server";
+
+import { DesignOSComposer } from "design-os-generative-ui";
+
+const composer = new DesignOSComposer({ localOnly: true });
+
+export async function composeScreen(prompt: string) {
+  const { spec } = await composer.compose(prompt);
+  return spec;
+}
+```
+
+`localOnly` keeps prompts on this machine. Without it, a prompt can go to a paid cloud API: see [Where prompts go](#where-prompts-go).
+
+**2. Render on the client.**
+
+```tsx
+// app/screen.tsx
+"use client";
+
+import { useState } from "react";
+import { DesignOSRenderer, type UISpec } from "design-os-generative-ui";
+import { composeScreen } from "./actions";
+
+export function Screen() {
+  const [spec, setSpec] = useState<UISpec | null>(null);
+  const [error, setError] = useState<Error | null>(null);
+
+  return (
+    <main>
+      <form action={async (form) => setSpec(await composeScreen(String(form.get("prompt"))))}>
+        <input name="prompt" aria-label="Prompt" defaultValue="Dashboard doanh thu tuần này" />
+        <button>Compose</button>
+      </form>
+      {error && <p role="alert">{error.message}</p>}
+      {spec && <DesignOSRenderer spec={spec} onError={setError} />}
+    </main>
+  );
+}
+```
+
+**3. Replace the sample data** before anyone relies on the screen.
+
+---
+
+## Replace the sample data
+
+> **`compose()` returns sample figures, not yours.** A dashboard spec arrives with "$54,120" in revenue and four invented orders. The library has no access to your data. Your app must replace the props of every widget it shows.
+
+Each widget in a spec has an `id`. Look up real props by that `id`, and drop any widget you have no data for:
+
+```ts
+// app/with-real-data.ts
+import type { UISpec } from "design-os-generative-ui";
+
+export function withRealData(spec: UISpec, data: Record<string, Record<string, unknown>>): UISpec {
+  return {
+    ...spec,
+    components: spec.components.flatMap((widget) => {
+      const props = data[widget.id];
+      return props ? [{ ...widget, props }] : [];
+    }),
+  };
+}
+```
+
+```ts
+// app/revenue-screen.ts
+import type { UISpec } from "design-os-generative-ui";
+import { withRealData } from "./with-real-data";
+
+type Order = { code: string; total: string };
+
+export function revenueScreen(spec: UISpec, revenue: string, orders: Order[]) {
+  return withRealData(spec, {
+    "metric-1": { title: "Revenue", value: revenue, period: "today" },
+    "table-main": {
+      title: "Latest orders",
+      columns: [{ key: "code", label: "Order" }, { key: "total", label: "Total" }],
+      rows: orders,
+    },
+  });
+}
+```
+
+Replace the whole `props` object. Spreading the old props first would keep sample text, such as a trend of "+18.4%", next to your real figure. The renderer checks the new props and shows an error box that names a missing field.
+
+Some optional fields have a Vietnamese default. A metric card without `period` says "so với tháng trước" (compared with last month), and a price without `period` says "/tháng" (per month). Pass these fields so the screen says only what you mean.
+
+---
+
+## How it works
 
 ```text
-/plugin marketplace add jangtrinh/design-os-generative-ui
-/plugin install design-os-generative-ui@design-os-generative-ui
+prompt
+  │
+  ▼
+DesignOSComposer.compose()        asks which widget and which layout fit
+  │   1. Laya, a decision server you run on this machine (optional)
+  │   2. TypeSafe JEV, a paid cloud API (only with a key, and only if localOnly is off)
+  │   3. built-in keyword rules (always available)
+  ▼
+UISpec                            JSON: layout, title, widgets with sample props
+  │
+  ▼
+your app replaces the sample props
+  │
+  ▼
+<DesignOSRenderer spec={spec} />  checks props with Zod, then renders React components
 ```
 
-**Or from your terminal (Codex, Gemini CLI, Antigravity, OpenCode, or standalone CLI):**
+- A layer's answer is used only if it names a widget in your catalog with a confidence of at least `cascadeThreshold` (0.30 by default). Otherwise the next layer decides.
+- Neither Laya nor a TypeSafe key comes with this package. Without both, the keyword rules do all the work.
+- `compose()` also returns `telemetry`: the engine that answered, the time it took, and the widgets it chose. This repository publishes no speed figure. Measure `telemetry.latencyMs` on your own machine.
+- A bad widget does not take the page down. It is replaced by an error box, and `onError` receives the error.
 
-```bash
-git clone https://github.com/jangtrinh/design-os-generative-ui.git
-cd design-os-generative-ui
-npm install
-npm test
-```
+### Where prompts go
 
-### 2. Ask in plain English
+| Setup | Who receives the prompt |
+| :--- | :--- |
+| `localOnly: true` | Only a server on this machine |
+| No `TYPESAFE_API_KEY`, default options | Only `127.0.0.1:8000` |
+| `TYPESAFE_API_KEY` set, no Laya server running | **`api.typesafe.ai`, for every prompt** |
+| `TYPESAFE_API_KEY` set, Laya running | `api.typesafe.ai`, when Laya has no usable answer |
 
-Open your project in your AI coding agent and describe what you need:
+There is no analytics. [`PRIVACY.md`](PRIVACY.md) lists exactly what a request contains.
 
-> "Build a stream-safe interactive compound-interest and Monte Carlo simulator widget using DesignOSBridge and Chart.js."
+### Options
 
-> "Wrap our LLM token stream in createStreamRenderer so incomplete HTML tags reconcile at 60fps via morphdom without resetting canvas state."
+Pass these to the constructor, or to one `compose()` call to override them.
 
-> "Audit this generative UI widget against the DESIGN:OS interactive widget guidelines (zero raw emojis, dark-mode adaptive tokens, and XSS sanitization)."
-
-### 3. Verify your setup
-
-```bash
-python3 scripts/self_check.py
-```
+| Option | Default | Meaning |
+| :--- | :--- | :--- |
+| `localOnly` | `false` | Never call the cloud. `compose()` throws if `localEndpoint` is not on this machine |
+| `forceCloud` | `false` | Skip Laya and ask TypeSafe first. `localOnly` still wins |
+| `localEndpoint` | `http://127.0.0.1:8000/predict` | Address of your Laya server |
+| `cascadeThreshold` | `0.30` | Lowest confidence that is accepted |
+| `localTimeoutMs` | `500` | Time limit for Laya |
+| `cloudTimeoutMs` | `3000` | Time limit for TypeSafe |
 
 ---
 
-## What it makes
+## Catalog
 
-Every deliverable produced by `design-os-generative-ui` is backed by a deterministic verification gate rather than freehand AI guesswork.
+| Widget | What it shows | Interactive parts |
+| :--- | :--- | :--- |
+| `metric_card` | One figure with its trend | None |
+| `trend_chart` | An SVG line or bar chart | None |
+| `data_table` | Rows and columns with status labels | Search box |
+| `alert_banner` | An info, success, warning or critical message | Dismiss button. The action button does nothing yet |
+| `hero_section` | A headline with two buttons | The buttons do nothing yet |
+| `feature_grid` | Feature cards with icons | None |
+| `pricing_table` | Price plans side by side | The buttons do nothing yet |
+| `cta_section` | A closing call to action with an email field | The button does nothing yet |
+| `kanban_board` | Tasks in columns | None. Cards cannot be dragged |
+| `swarm_mission_control` | Agent status, an alert and action buttons | The buttons send [action events](#action-events) |
 
-<p align="center">
-  <img src="docs/images/cover.png" alt="DESIGN:OS Generative UI Output Specimen" width="840"><br>
-  <sub>Prompt: <code>"Build a stream-safe interactive compound-interest and Monte Carlo simulator widget using DesignOSBridge and Chart.js."</code></sub>
-</p>
+### Add your own widget
 
-| Deliverable / Mode | Best for | Output Format | Verification Gate |
-| :--- | :--- | :--- | :--- |
-| **Streaming DOM Reconciler** | Rendering partial LLM HTML/SVG chunks smoothly at 60fps | `createStreamRenderer (ESM/Browser)` | `Zero layout thrash or state loss` |
-| **Bidirectional Host Bridge** | Connecting interactive widget controls back to the host AI agent conversation | `DesignOSBridge SDK` | `Full unit & integration test PASS` |
-| **Generative Widget Guidelines** | Teaching agents how to compose Charts, KaTeX, Mermaid, and Three.js widgets | `skills/design-os-generative-ui/SKILL.md` | `python3 scripts/self_check.py` |
+```tsx
+// app/catalog.tsx
+import { z } from "zod";
+import { defaultCatalog, type CatalogRegistry } from "design-os-generative-ui";
+
+const schema = z.object({ code: z.string(), status: z.string() });
+
+function Shipment({ code, status }: z.infer<typeof schema>) {
+  return <p>{code}: {status}</p>;
+}
+
+export const catalog: CatalogRegistry = {
+  ...defaultCatalog,
+  shipment: {
+    id: "shipment",
+    name: "Shipment tracker",
+    category: "dashboard",
+    description: "Where one parcel is",
+    system1Criteria: "track a parcel, shipment status, delivery time",
+    schema,
+    defaultProps: { code: "SAMPLE-1", status: "sample" },
+    component: Shipment,
+  },
+};
+```
+
+Pass the same catalog to both sides: `new DesignOSComposer(options, catalog)` and `<DesignOSRenderer catalog={catalog} />`. In Next.js, import it in the client component that renders. A server component cannot pass it as a prop, because it contains functions.
+
+The library uses Zod 3. Use the same major version for your schemas.
+
+### Action events
+
+Buttons in `swarm_mission_control` send a browser event. Your app decides what it means:
+
+```tsx
+// app/use-actions.ts
+import { useEffect } from "react";
+import { listenDesignOSActions } from "design-os-generative-ui";
+
+type Known = { permission: string; run: () => void };
+
+export function useActions(known: Map<string, Known>, can: (permission: string) => boolean) {
+  useEffect(
+    () =>
+      listenDesignOSActions(({ action }) => {
+        const entry = known.get(action.id);
+        if (entry && can(entry.permission)) entry.run();
+      }),
+    [known, can]
+  );
+}
+```
+
+**Your app must check the `id` and the permission itself.** The label, `blastRadius` and `requiredPermission` in an event come from the spec, and the library does not enforce them. Look the `id` up in your own list, take the permission from that list, and check it again on the server.
+
+An action that does not state its `blastRadius` counts as `critical` and is marked ⚠️ on its button.
 
 ---
 
-## Installation
+## Install the agent skill
 
-Choose the setup that matches your AI coding agent. Every option installs the same canonical skill (`skills/design-os-generative-ui/SKILL.md`) and `/doctor` diagnostic suite.
+The skill teaches a coding agent how to use this library in your project. It is separate from the npm package: the skill is text, and your app still needs the package from the [Quickstart](#quickstart).
 
 ### Claude Code
 
@@ -143,7 +327,7 @@ rm -rf /tmp/design-os-generative-ui
 python3 scripts/self_check.py
 ```
 
-Or run `/doctor` inside Claude Code / Codex to inspect installed skill paths, plugin manifests, and gate health.
+Run it in a clone of this repository. Or run `/doctor` inside Claude Code or Codex to inspect the installed skill and manifests.
 
 **Uninstall:**
 
@@ -153,82 +337,34 @@ rm -rf ~/.claude/skills/design-os-generative-ui ~/.codex/skills/design-os-genera
 
 </details>
 
----
-
-## Usage & Prompt Cookbook
-
-Once installed, `skills/design-os-generative-ui/SKILL.md` activates automatically when your prompt matches its domain triggers. Browse [`docs/cookbook.md`](docs/cookbook.md) for copy-paste prompt recipes.
-
-**Generate & Scaffold**
+**Then ask in plain words:**
 
 ```text
-"Build a stream-safe interactive compound-interest and Monte Carlo simulator widget using DesignOSBridge and Chart.js."
+Add a revenue screen with design-os-generative-ui. Compose it with localOnly and fill it from our orders API.
 ```
-
-**Audit & Verify**
 
 ```text
-"Wrap our LLM token stream in createStreamRenderer so incomplete HTML tags reconcile at 60fps via morphdom without resetting canvas state."
+Add a "shipment" widget to our design-os-generative-ui catalog, with a Zod schema and a sample.
 ```
-
-**Export & Automate**
 
 ```text
-"Audit this generative UI widget against the DESIGN:OS interactive widget guidelines (zero raw emojis, dark-mode adaptive tokens, and XSS sanitization)."
+Review how we handle design-os-generative-ui action events. Check that every action id and permission is verified on the server.
 ```
+
+[`docs/cookbook.md`](docs/cookbook.md) has the code behind these.
 
 ---
 
-## Commands & Diagnostics
+## Work on this repository
 
-| Command | Environment | What it does |
-| :--- | :--- | :--- |
-| `/doctor` | Claude Code / Codex | Read-only diagnostic check of installed skill paths, plugin manifests, and runtime prerequisites |
-| `python3 scripts/self_check.py` | Terminal / CI | Deterministic offline verification of manifests, skill contracts, and governance files |
-| `npm test` | Terminal / CI | Run the catalog, composer, renderer and action-event tests offline (run `npm install` first) |
-
----
-
-## How it works
-
-1. **Intent Routing** — Your AI agent matches your request against `skills/design-os-generative-ui/SKILL.md` frontmatter triggers.
-2. **Progressive Context Loading** — Only the entry-point `SKILL.md` router loads initially; detailed recipes and scripts load on demand.
-3. **Deterministic Execution** — Domain scripts and contracts execute locally with reproducible inputs and outputs.
-4. **Gate Verification** — `scripts/self_check.py` and domain verifiers (`npm test`) validate the artifact before completion.
-5. **Zero-Telemetry Delivery** — Verified files are written directly to your workspace with zero external network calls.
-
-```text
-User Prompt / CLI Invocation
-            │
-            ▼
-┌───────────────────────────────────────────────┐
-│ skills/design-os-generative-ui/SKILL.md
-│ Progressive disclosure router & hard rules    │
-└───────────┬───────────────────────────────────┘
-            │ loads on demand
-            ▼
-┌───────────────────────────────────────────────┐
-│ npm test
-│ Deterministic build & contract enforcement    │
-└───────────┬───────────────────────────────────┘
-            │ verifies
-            ▼
-┌───────────────────────────────────────────────┐
-│ python3 scripts/self_check.py + /doctor       │
-│ Zero-telemetry local verification gate        │
-└───────────────────────────────────────────────┘
-```
-
-### What loads when
-
-`design-os-generative-ui` uses progressive context disclosure so your agent's context window stays fast and focused:
-
-| File | Loaded when |
+| Command | What it does |
 | :--- | :--- |
-| `skills/design-os-generative-ui/SKILL.md` | Always (~100–150 lines) — routing rules, triggers, and execution workflow |
-| `docs/cookbook.md` | When selecting multi-step prompt recipes or domain patterns |
-| `commands/doctor.md` / `prompts/doctor.md` | Only when running `/doctor` diagnostics |
-| `llms.txt` | When indexed by AI answer engines, RAG pipelines, or repo crawlers |
+| `npm install` | Installs the tools and builds `dist/` |
+| `npm test` | Runs every test offline |
+| `python3 scripts/self_check.py` | Checks the manifests, the skill, the build and the policy files |
+| `npm run dev:playground` | Opens a page at `http://localhost:3300` where you can try prompts |
+| `npm run test:demo` | Times ten prompts on the real layers. **Calls the paid TypeSafe API if `TYPESAFE_API_KEY` is set** |
+| `/doctor` | The same checks from Claude Code or Codex, without changing files |
 
 ---
 
@@ -236,54 +372,37 @@ User Prompt / CLI Invocation
 
 ```text
 design-os-generative-ui/
-├── .claude-plugin/
-│   ├── plugin.json                 # Claude Code plugin manifest
-│   └── marketplace.json            # Claude Code marketplace catalog
-├── .codex-plugin/
-│   └── plugin.json                 # OpenAI Codex plugin & interface manifest
-├── .agents/
-│   └── plugins/marketplace.json    # Cross-agent local plugin registry
-├── .factory-plugin/
-│   ├── plugin.json                 # Factory / Droid plugin manifest
-│   └── marketplace.json            # Factory marketplace metadata
-├── skills/
-│   └── design-os-generative-ui/
-│       └── SKILL.md                # Canonical agent skill entrypoint
-├── commands/
-│   └── doctor.md                   # /doctor diagnostic slash command
-├── prompts/
-│   └── doctor.md                   # Codex diagnostic prompt mirror
-├── scripts/
-│   └── self_check.py               # Deterministic repository & skill self-check
-├── docs/
-│   ├── cookbook.md                 # Copy-paste prompt recipes by job
-│   └── llms.txt                    # GEO / LLM discovery index
-├── PRIVACY.md                      # Zero-telemetry & local-first privacy commitment
-├── SECURITY.md                     # Vulnerability disclosure & security policy
-├── CONTRIBUTING.md                 # Contribution workflow & verification rules
-├── CODE_OF_CONDUCT.md              # Contributor Covenant code of conduct
-├── CHANGELOG.md                    # Release history
-├── llms.txt                        # Root LLM indexing manifest
-├── LICENSE                         # PolyForm Shield 1.0.0
-└── README.md
+├── src/
+│   ├── engine/                     # DesignOSComposer, the Laya and TypeSafe adapters, action events
+│   ├── catalog/                    # The ten widgets, their Zod schemas and sample props
+│   └── renderer/                   # DesignOSRenderer and the error box
+├── dist/                           # Committed build, so a GitHub install works as is
+├── tests/                          # Offline tests
+├── playground/                     # Local page for trying prompts
+├── skills/design-os-generative-ui/ # The agent skill
+├── commands/, prompts/             # /doctor for Claude Code and Codex
+├── scripts/self_check.py           # Repository check
+├── docs/                           # Project page, cookbook and llms.txt
+└── .claude-plugin/, .codex-plugin/, .factory-plugin/, .agents/   # Plugin manifests
 ```
 
 ---
 
-## Quality bar & Limitations
+## Limits
 
-### It's working if...
+- **Sample data by default.** See [Replace the sample data](#replace-the-sample-data).
+- **Vietnamese first.** Fixed labels inside the widgets, the sample text and most keywords in the built-in rules are Vietnamese. English prompts match a few words, such as "dashboard", "landing", "chart" and "table". For other wording, run Laya or use a key.
+- **Rough keyword rules.** They look for words and ignore negation, so "no errors today" in Vietnamese still adds an alert.
+- **Changing `layout` rebuilds the widgets.** Text typed into a table's search box survives new data, but not a new layout.
+- **`localOnly` refuses other machines on your network**, not only the internet.
+- **Zod 3 only.**
 
-- `python3 scripts/self_check.py` prints `ok: design-os-generative-ui self-check passed (design-os-generative-ui)` and exits `0`.
-- `npm test` passes with zero contract or test regressions.
-- Your AI coding agent loads `skills/design-os-generative-ui/SKILL.md` automatically when given any prompt from [`docs/cookbook.md`](docs/cookbook.md).
-- Network traffic during execution remains zero (guaranteed by [`PRIVACY.md`](PRIVACY.md)).
+### When not to use it
 
-### When not to use
-
-- Static marketing landing pages that are not streamed or dynamically generated by an AI agent (use `design-os-github-page`).
-- Native iOS/macOS SwiftUI applications (use `design-os-apple`).
-- Server-side batch PDF generation (use `design-os-origami`).
+- You want a model to write free-form HTML, code or drawings. This library only arranges widgets from a catalog.
+- A static marketing page: use `design-os-github-page`.
+- A native iOS or macOS app: use `design-os-apple`.
+- PDFs made on a server: use `design-os-origami`.
 
 ---
 
@@ -317,7 +436,7 @@ Built by [Jang Trịnh](https://www.jang.work/?utm_source=github&utm_medium=read
 
 - **Contributing**: See [`CONTRIBUTING.md`](CONTRIBUTING.md) for pull request guidelines and verification gates (`python3 scripts/self_check.py`).
 - **Code of Conduct**: Governed by [`CODE_OF_CONDUCT.md`](CODE_OF_CONDUCT.md).
-- **Security & Privacy**: Zero telemetry — see [`SECURITY.md`](SECURITY.md) and [`PRIVACY.md`](PRIVACY.md).
+- **Security & Privacy**: No analytics. Prompts can reach a cloud API if you set a key: see [`PRIVACY.md`](PRIVACY.md) and [`SECURITY.md`](SECURITY.md).
 - **Changelog & LLM Index**: Track releases in [`CHANGELOG.md`](CHANGELOG.md) and machine-readable index in [`llms.txt`](llms.txt).
 - **License**: [PolyForm Shield 1.0.0](LICENSE) © [Jang Trinh](https://github.com/jangtrinh). Free to use and modify, including for paid client work; you may not resell it or build a competing product from it.
 

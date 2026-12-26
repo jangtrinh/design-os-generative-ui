@@ -4,11 +4,13 @@
 
 | Version | Supported |
 | :--- | :--- |
-| `1.x` / `main` | Yes |
+| `0.1.x` / `main` | Yes |
 
 ## Security Model
 
-- `design-os-generative-ui` executes locally with **zero external telemetry** (see [`PRIVACY.md`](PRIVACY.md)).
+- A spec is JSON. The renderer checks each widget's props with Zod and lets React print text as text. It never runs code or inserts HTML from a spec.
+- A prompt can leave the machine when `TYPESAFE_API_KEY` is set and `localOnly` is off. [`PRIVACY.md`](PRIVACY.md) lists the cases.
+- An action event is a request, not an approval. Your app must look up the action `id` in its own list and check the user's permission, on the server too, before it acts.
 - Diagnostic commands (`/doctor` and `python3 scripts/self_check.py`) are strictly read-only verification checks.
 
 ## Reporting a Vulnerability

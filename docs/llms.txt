@@ -1,19 +1,23 @@
 # design-os-generative-ui
 
-> Source-available generative UI runtime and guidelines for Claude Artifacts, ChatGPT Canvas, and Gemini: streaming HTML sanitizer, morphdom diffing, Chart.js, KaTeX, Mermaid, and Three.js.
+> React library that turns a prompt into a screen built only from your approved components: a JSON spec, checked with Zod, rendered with React. Source-available under PolyForm Shield 1.0.0.
 
-Stream-first interactive visual runtime for AI agents — 60fps morphdom, WebGL, and zero-flicker DOM reconciliation.
+`DesignOSComposer` picks widgets from a catalog and returns a spec with sample data. The host app replaces that data. `DesignOSRenderer` checks the props and renders React components. The library does not stream HTML or run code from a model.
 
 ## Documentation
 
-- [Overview](https://jangtrinh.github.io/design-os-generative-ui/): Main project overview, features, and evidence.
-- [Repository](https://github.com/jangtrinh/design-os-generative-ui): GitHub repository, source code, and release tags.
+- [Overview](https://jangtrinh.github.io/design-os-generative-ui/): What it does, how to install it, and its limits.
+- [README](https://github.com/jangtrinh/design-os-generative-ui#readme): Quickstart, options, catalog and action events.
+- [Cookbook](https://github.com/jangtrinh/design-os-generative-ui/blob/main/docs/cookbook.md): Widget ids, real data, hand-written specs and safe actions.
+- [Privacy](https://github.com/jangtrinh/design-os-generative-ui/blob/main/PRIVACY.md): When a prompt leaves the machine, and how `localOnly` prevents it.
 
-## Core Features & Architecture
+## Facts
 
-- **Primary Interface**: CLI and programmatic API.
-- **Verification Gates**: Rigorous automated checks with reproducible evidence.
-- **Deterministic Workflows**: Predictable outputs and contract enforcement.
+- **Install**: `npm install github:jangtrinh/design-os-generative-ui`. It is not on npm.
+- **Needs**: React, and Tailwind CSS set to scan the package.
+- **Exports**: `DesignOSComposer`, `DesignOSRenderer`, `defaultCatalog`, `UISpecSchema`, `listenDesignOSActions` and the ten widgets.
+- **Sample data**: `compose()` returns invented figures. Replace them before use.
+- **Network**: No analytics. With `TYPESAFE_API_KEY` set and `localOnly` off, prompts can go to `api.typesafe.ai`.
 
 ## DESIGN:OS Ecosystem
 
@@ -29,4 +33,4 @@ Stream-first interactive visual runtime for AI agents — 60fps morphdom, WebGL,
 - [Origami CAD](https://jangtrinh.github.io/design-os-origami/): Parametric packaging dielines, spot-color PDFs & 3D fold previews.
 - [Voice UX & AI Agent Architecture](https://jangtrinh.github.io/design-os-voice-ux/): Full-duplex barge-in FSMs & sub-500ms voice specs.
 - [Code2Flow](https://jangtrinh.github.io/design-os-code2flow/): Local-first codebase-to-user-flow audit CLI across 7 UI frameworks.
-- [Generative UI](https://jangtrinh.github.io/design-os-generative-ui/): Streaming interactive visual runtime with morphdom & WebGL.
+- [Generative UI](https://jangtrinh.github.io/design-os-generative-ui/): React screens from a prompt, built only from approved components.

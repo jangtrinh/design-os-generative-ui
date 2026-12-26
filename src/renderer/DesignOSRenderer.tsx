@@ -1,9 +1,12 @@
+"use client";
+
 import React from "react";
 import type { AnyComponentMetadata, CatalogRegistry } from "../catalog/types.js";
 import { defaultCatalog } from "../catalog/registry.js";
 import type { UISpec } from "../engine/types.js";
 import { LayoutContainer } from "./LayoutContainer.js";
 import { RenderBoundary, ErrorBox, describeError, useReportError } from "./RenderBoundary.js";
+import { uniqueKeys } from "../unique-keys.js";
 import { AlertCircle } from "lucide-react";
 
 export interface DesignOSRendererProps {
@@ -18,6 +21,8 @@ export const DesignOSRenderer: React.FC<DesignOSRendererProps> = (props) => (
     <SpecView {...props} />
   </RenderBoundary>
 );
+
+const METRICS_ROW = "metrics-grid-row";
 
 const SpecView: React.FC<DesignOSRendererProps> = ({
   spec,
@@ -42,20 +47,18 @@ const SpecView: React.FC<DesignOSRendererProps> = ({
     );
   }
 
-  const usedKeys = new Set(["metrics-grid-row"]);
-  const items = listed.map((entry, index) => {
-    const comp = asComponent(entry);
-    // React leaves stale cards on screen when two siblings share a key.
-    const id = typeof comp.id === "string" ? comp.id : `#${index}`;
-    let key = id;
-    for (let n = 1; usedKeys.has(key); n++) key = `${id}#${n}`;
-    usedKeys.add(key);
+  const comps = listed.map(asComponent);
+  const keys = uniqueKeys(
+    comps.map((comp, index) => (typeof comp.id === "string" ? comp.id : `#${index}`)),
+    [METRICS_ROW]
+  );
+  const items = comps.map((comp, index) => {
     return {
       type: comp.type,
       node: (
         <RenderBoundary
-          key={key}
-          source={entry}
+          key={keys[index]}
+          source={listed[index]}
           catalog={catalog}
           label={typeName(comp.type)}
           onError={onError}
@@ -75,7 +78,7 @@ const SpecView: React.FC<DesignOSRendererProps> = ({
       ? [
           // Top 3-column metric grid, then the remaining charts, tables and alerts
           <div
-            key="metrics-grid-row"
+            key={METRICS_ROW}
             className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 w-full"
           >
             {metrics.map((item) => item.node)}

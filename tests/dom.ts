@@ -6,5 +6,6 @@ export const dom = new JSDOM('<!DOCTYPE html><div id="root"></div>', { pretendTo
 Object.assign(globalThis, {
   window: dom.window,
   document: dom.window.document,
+  CustomEvent: dom.window.CustomEvent,
   IS_REACT_ACT_ENVIRONMENT: true,
 });

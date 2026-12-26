@@ -1,7 +1,7 @@
 {
   "name": "design-os-generative-ui",
   "metadata": {
-    "description": "Stream-first interactive visual runtime for AI agents — 60fps `morphdom` DOM reconciliation, streaming HTML sanitizer, and WebGL/Canvas widget bridge."
+    "description": "React library that turns a prompt into a screen built only from your approved components: a JSON spec, checked with Zod, rendered with React."
   },
   "owner": {
     "name": "Jang Trinh"

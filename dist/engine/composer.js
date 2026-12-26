@@ -1,4 +1,5 @@
 import { defaultCatalog } from "../catalog/registry.js";
+import { highestImpact, withImpact } from "../catalog/impact.js";
 import { LayoutTypeSchema } from "./types.js";
 import { DEFAULT_LAYA_ENDPOINT, LayaAdapter, isLoopbackUrl } from "./laya-adapter.js";
 import { JevAdapter } from "./jev-adapter.js";
@@ -150,10 +151,11 @@ export class DesignOSComposer {
     enrichSpec(spec) {
         const enrichedComponents = spec.components.map((c) => {
             const meta = this.catalog[c.type];
+            const actions = (c.actions ?? meta?.actions)?.map(withImpact);
             return {
                 ...c,
-                actions: c.actions ?? meta?.actions,
-                blastRadius: c.blastRadius ?? meta?.blastRadius,
+                actions,
+                blastRadius: c.blastRadius ?? meta?.blastRadius ?? (actions?.length ? highestImpact(actions) : undefined),
             };
         });
         const blastRadius = spec.blastRadius ??
