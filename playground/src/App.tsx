@@ -334,7 +334,7 @@ export const App: React.FC = () => {
             Hành động: <span className="font-bold underline">{actionToast.action.label}</span> ({actionToast.action.id})
           </p>
           <div className="flex items-center gap-3 text-xs text-zinc-400 font-mono pt-1">
-            <span>Rủi ro: <strong className="text-amber-400 uppercase">{actionToast.action.blastRadius ?? "low"}</strong></span>
+            <span>Rủi ro: <strong className="text-amber-400 uppercase">{actionToast.action.blastRadius ?? "critical"}</strong></span>
             <span>Nguồn: <strong>{actionToast.componentId ?? "ui"}</strong></span>
           </div>
         </aside>

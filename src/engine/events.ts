@@ -1,3 +1,4 @@
+import { withImpact } from "../catalog/impact.js";
 import type { ComponentAction } from "../catalog/types.js";
 
 export const DESIGN_OS_ACTION_EVENT = "design-os:action";
@@ -15,7 +16,7 @@ export interface DesignOSActionDetail {
 export function dispatchDesignOSAction(action: ComponentAction, componentId?: string): void {
   if (typeof window !== "undefined" && typeof window.dispatchEvent === "function") {
     const detail: DesignOSActionDetail = {
-      action,
+      action: withImpact(action),
       componentId,
       timestamp: Date.now(),
     };

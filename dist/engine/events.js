@@ -1,3 +1,4 @@
+import { withImpact } from "../catalog/impact.js";
 export const DESIGN_OS_ACTION_EVENT = "design-os:action";
 /**
  * Dispatch an action from an interactive component to the system/agent runtime.
@@ -6,7 +7,7 @@ export const DESIGN_OS_ACTION_EVENT = "design-os:action";
 export function dispatchDesignOSAction(action, componentId) {
     if (typeof window !== "undefined" && typeof window.dispatchEvent === "function") {
         const detail = {
-            action,
+            action: withImpact(action),
             componentId,
             timestamp: Date.now(),
         };

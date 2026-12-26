@@ -1,5 +1,6 @@
 import type { CatalogRegistry } from "../catalog/types.js";
 import { defaultCatalog } from "../catalog/registry.js";
+import { highestImpact, withImpact } from "../catalog/impact.js";
 import { LayoutTypeSchema } from "./types.js";
 import type {
   ComposeOptions,
@@ -185,10 +186,11 @@ export class DesignOSComposer {
   private enrichSpec(spec: UISpec): UISpec {
     const enrichedComponents = spec.components.map((c) => {
       const meta = this.catalog[c.type];
+      const actions = (c.actions ?? meta?.actions)?.map(withImpact);
       return {
         ...c,
-        actions: c.actions ?? meta?.actions,
-        blastRadius: c.blastRadius ?? meta?.blastRadius,
+        actions,
+        blastRadius: c.blastRadius ?? meta?.blastRadius ?? (actions?.length ? highestImpact(actions) : undefined),
       };
     });
 

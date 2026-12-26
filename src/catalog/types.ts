@@ -1,5 +1,6 @@
 import { z } from "zod";
 import type { ComponentType } from "react";
+import { UNSTATED_IMPACT } from "./impact.js";
 
 export type ComponentCategory = "dashboard" | "marketing" | "navigation" | "feedback" | "agentic";
 
@@ -8,7 +9,7 @@ export const ActionContractSchema = z.object({
   label: z.string(),
   variant: z.enum(["primary", "secondary", "danger", "outline"]).default("primary"),
   requiredPermission: z.enum(["read", "write", "execute", "admin"]).default("read"),
-  blastRadius: z.enum(["low", "medium", "critical"]).default("low"),
+  blastRadius: z.enum(["low", "medium", "critical"]).default(UNSTATED_IMPACT),
   payload: z.record(z.any()).optional(),
 });
 

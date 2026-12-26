@@ -1,6 +1,7 @@
 import * as React from "react";
 import { z } from "zod";
 import { ActionContractSchema } from "../types.js";
+import { withImpact } from "../impact.js";
 import { dispatchDesignOSAction } from "../../engine/events.js";
 
 export const AgentStatusSchema = z.enum(["running", "idle", "waiting_approval", "error", "completed"]);
@@ -128,9 +129,9 @@ export const SwarmMissionControl: React.FC<SwarmMissionControlProps> = (props) =
     totalTasksCompleted,
     agents = [],
     rootCauseAlert,
-    actions,
     onAction,
   } = props;
+  const actions = (props.actions ?? []).map(withImpact);
 
   const handleActionClick = (action: z.infer<typeof ActionContractSchema>) => {
     // 1. Dispatch custom event on window for cross-framework subscribers
@@ -226,7 +227,7 @@ export const SwarmMissionControl: React.FC<SwarmMissionControlProps> = (props) =
       </div>
 
       {/* Action Contracts Execution Toolbar */}
-      {actions && actions.length > 0 && (
+      {actions.length > 0 && (
         <div className="border-t border-zinc-800 pt-4 flex flex-wrap items-center justify-between gap-3">
           <span className="text-xs text-zinc-400">
             Hợp đồng hành động (Action Contracts):
