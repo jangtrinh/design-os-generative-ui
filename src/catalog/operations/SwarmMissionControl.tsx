@@ -126,7 +126,7 @@ export const SwarmMissionControl: React.FC<SwarmMissionControlProps> = (props) =
     swarmHealth,
     activeAgentsCount,
     totalTasksCompleted,
-    agents,
+    agents = [],
     rootCauseAlert,
     actions,
     onAction,

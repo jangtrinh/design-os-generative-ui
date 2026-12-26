@@ -87,6 +87,48 @@ test("a corrected spec replaces the error box", async () => {
   assert.doesNotMatch(text(), /boom/);
 });
 
+test("a repaired catalog or a new callback replaces the error box", async () => {
+  const spec = stack({ id: "a", type: "boom", props: { title: "repaired", value: "1" } });
+  await show(h(DesignOSRenderer, { catalog: boomCatalog, spec }));
+  assert.match(text(), /Lỗi hiển thị/);
+  await show(h(DesignOSRenderer, { catalog: { ...defaultCatalog, boom: defaultCatalog.metric_card }, spec }));
+  assert.match(text(), /repaired/);
+});
+
+test("odd thrown values are contained and described", async () => {
+  const oddities = [null, undefined, "", 0, { issues: ["bad"] }, { toString: 1 }, Object.create(null)];
+  for (const thrown of oddities) {
+    const catalog = { boom: { ...defaultCatalog.metric_card, component: () => { throw thrown; } } } as any;
+    const seen: unknown[] = [];
+    await show(null); // a repeat of the same message in one mount is reported once
+    await show(h("div", null, "host page",
+      h(DesignOSRenderer, { catalog, spec: stack({ id: "a", type: "boom", props: { title: "t", value: "1" } }), onError: (e) => seen.push(e) })));
+    assert.match(text(), /host page.*Lỗi hiển thị/);
+    assert.equal(seen.length, 1);
+    assert.ok(seen[0] instanceof Error);
+  }
+});
+
+test("a non-text title is dropped and reported, and the widgets stay", async () => {
+  const seen: string[] = [];
+  const spec = { layout: "dashboard", title: { a: 1 }, components: [card("a", "still here")] } as any;
+  await show(h(DesignOSRenderer, { spec, onError: (e) => seen.push(e.message) }));
+  assert.match(text(), /still here/);
+  assert.equal(seen.length, 1);
+  assert.match(seen[0], /title/);
+});
+
+test("a handler added later, and a different component with the same message, are both reported", async () => {
+  const seen: string[] = [];
+  const onError = (e: Error) => seen.push(e.message);
+  const same = { a: defaultCatalog.metric_card, b: defaultCatalog.metric_card } as any;
+  await show(h(DesignOSRenderer, { catalog: same, spec: stack({ id: "x", type: "a", props: {} }) }));
+  await show(h(DesignOSRenderer, { catalog: same, spec: stack({ id: "x", type: "a", props: {} }), onError }));
+  assert.equal(seen.length, 1);
+  await show(h(DesignOSRenderer, { catalog: same, spec: stack({ id: "x", type: "b", props: {} }), onError }));
+  assert.equal(seen.length, 2);
+});
+
 test("components that share an id are all shown, and leave nothing behind", async () => {
   await show(h(DesignOSRenderer, { spec: stack(card("m", "one"), card("m", "two"), card("m", "three")) }));
   assert.match(text(), /one.*two.*three/);

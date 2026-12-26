@@ -25,7 +25,8 @@ export const TrendChart = ({ title, subtitle, chartType = "line", dataPoints = [
         if (value > maxVal)
             maxVal = value;
     }
-    const range = maxVal - minVal || 1;
+    // Halved so that a series from -1e308 to 1e308 does not overflow to Infinity.
+    const halfRange = maxVal / 2 - minVal / 2 || 1;
     const width = 600;
     const height = 180;
     const paddingX = 40;
@@ -34,7 +35,7 @@ export const TrendChart = ({ title, subtitle, chartType = "line", dataPoints = [
     // Compute coordinates
     const coords = dataPoints.map((d, i) => {
         const x = paddingX + i * stepX;
-        const y = height - paddingY - ((d.value - minVal) / range) * (height - paddingY * 2);
+        const y = height - paddingY - ((d.value / 2 - minVal / 2) / halfRange) * (height - paddingY * 2);
         return { x, y, ...d };
     });
     const pathD = coords.reduce((acc, curr, idx) => {

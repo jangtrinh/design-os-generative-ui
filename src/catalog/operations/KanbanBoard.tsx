@@ -106,7 +106,7 @@ export const kanbanSystem1Criteria =
 
 export const KanbanBoard: React.FC<KanbanBoardProps> = ({
   title,
-  columns,
+  columns = [],
 }) => {
   const taskCount = columns.reduce(
     (total, column) => total + column.tasks.length,

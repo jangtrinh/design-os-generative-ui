@@ -14,7 +14,7 @@ export interface DesignOSRendererProps {
 }
 
 export const DesignOSRenderer: React.FC<DesignOSRendererProps> = (props) => (
-  <RenderBoundary source={props.spec} label="spec" onError={props.onError}>
+  <RenderBoundary source={props.spec} catalog={props.catalog} label="spec" onError={props.onError}>
     <SpecView {...props} />
   </RenderBoundary>
 );
@@ -27,8 +27,12 @@ const SpecView: React.FC<DesignOSRendererProps> = ({
 }) => {
   // The spec often comes straight from a model, so its shape is checked and not assumed.
   const listed: unknown = spec?.components;
-  const malformed = listed != null && !Array.isArray(listed);
-  useReportError(malformed ? new Error("spec.components must be an array") : null, onError);
+  const malformed = [
+    listed != null && !Array.isArray(listed) && "spec.components must be an array",
+    !isText(spec?.title) && "spec.title must be text",
+    !isText(spec?.description) && "spec.description must be text",
+  ].filter(Boolean);
+  useReportError(malformed.length > 0 ? new Error(malformed.join("; ")) : null, "spec", onError);
 
   if (!Array.isArray(listed) || listed.length === 0) {
     return (
@@ -49,7 +53,13 @@ const SpecView: React.FC<DesignOSRendererProps> = ({
     return {
       type: comp.type,
       node: (
-        <RenderBoundary key={key} source={comp} label={typeName(comp.type)} onError={onError}>
+        <RenderBoundary
+          key={key}
+          source={entry}
+          catalog={catalog}
+          label={typeName(comp.type)}
+          onError={onError}
+        >
           <CatalogItem comp={comp} catalog={catalog} onError={onError} />
         </RenderBoundary>
       ),
@@ -76,7 +86,11 @@ const SpecView: React.FC<DesignOSRendererProps> = ({
 
   return (
     <div className={`w-full ${className}`}>
-      <LayoutContainer layout={spec.layout} title={spec.title} description={spec.description}>
+      <LayoutContainer
+        layout={spec.layout}
+        title={isText(spec.title) ? spec.title : undefined}
+        description={isText(spec.description) ? spec.description : undefined}
+      >
         {renderedElements}
       </LayoutContainer>
     </div>
@@ -91,6 +105,11 @@ interface LooseComponent {
 
 function asComponent(entry: unknown): LooseComponent {
   return typeof entry === "object" && entry !== null ? (entry as LooseComponent) : { type: entry };
+}
+
+/** React throws on an object used as text, and that would take every widget down with it. */
+function isText(value: unknown): boolean {
+  return value == null || typeof value === "string" || typeof value === "number";
 }
 
 function typeName(type: unknown): string {
@@ -119,7 +138,7 @@ const CatalogItem: React.FC<{
       error = err;
     }
   }
-  useReportError(error, onError);
+  useReportError(error, typeName(type), onError);
 
   if (!meta) {
     return (

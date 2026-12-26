@@ -4,6 +4,8 @@ import test from "node:test";
 import React from "react";
 import { renderToString } from "react-dom/server";
 import { defaultCatalog } from "../src/catalog/registry.js";
+import { KanbanBoard } from "../src/catalog/operations/KanbanBoard.js";
+import { SwarmMissionControl } from "../src/catalog/operations/SwarmMissionControl.js";
 import { CTASection } from "../src/catalog/marketing/CTASection.js";
 import { DesignOSComposer } from "../src/engine/composer.js";
 import { DesignOSRenderer } from "../src/renderer/DesignOSRenderer.js";
@@ -55,8 +57,18 @@ test("the sign-up block does not invent a guarantee", () => {
   assert.ok(!html.includes("Không cần thẻ tín dụng"));
 });
 
+test("a board or swarm used directly without its list is empty, not invented", () => {
+  const board = renderToString(React.createElement(KanbanBoard as any, { title: "Sprint" }));
+  assert.ok(board.includes("Chưa có cột công việc"));
+  const swarm = { title: "Prod", swarmHealth: "healthy", activeAgentsCount: 0, totalTasksCompleted: 0 };
+  assert.ok(!renderToString(React.createElement(SwarmMissionControl as any, swarm)).includes("Astra"));
+});
+
 test("every catalog sample still renders when passed in full", () => {
   for (const [id, meta] of Object.entries(defaultCatalog)) {
-    assert.ok(!render(id, meta.defaultProps).includes("Lỗi xác thực"), id);
+    const sample = meta.defaultProps as { title?: string; headline?: string };
+    const html = render(id, meta.defaultProps);
+    assert.ok(html.includes((sample.title ?? sample.headline)!.split("?")[0]), id);
+    assert.ok(!/Lỗi|không tồn tại/.test(html.slice(0, 600)), id);
   }
 });

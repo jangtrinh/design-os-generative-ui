@@ -1,56 +1,69 @@
 import { jsx as _jsx, jsxs as _jsxs } from "react/jsx-runtime";
 import React from "react";
 import { AlertCircle } from "lucide-react";
+/** Never throws: it runs inside the boundary's own render, on whatever a component threw. */
 export function describeError(err) {
-    // Checked by shape: a custom catalog may bring its own copy of zod.
-    if (Array.isArray(err?.issues)) {
-        return err.issues.map((i) => `${i.path.join(".") || "props"}: ${i.message}`).join("; ");
+    try {
+        // Checked by shape: a custom catalog may bring its own copy of zod.
+        if (Array.isArray(err?.issues)) {
+            return err.issues.map((i) => `${i.path.join(".") || "props"}: ${i.message}`).join("; ");
+        }
+        return err instanceof Error ? err.message : String(err);
     }
-    return err instanceof Error ? err.message : String(err);
+    catch {
+        return "unknown error";
+    }
+}
+function asError(err) {
+    return err instanceof Error ? err : new Error(describeError(err));
 }
 export const ErrorBox = ({ children }) => (_jsxs("div", { className: "rounded-lg border border-rose-300 dark:border-rose-900 bg-rose-50 dark:bg-rose-950/30 p-3 text-xs text-rose-800 dark:text-rose-200 flex items-center gap-2", children: [_jsx(AlertCircle, { className: "w-4 h-4 shrink-0 text-rose-600" }), _jsx("span", { children: children })] }));
 /**
- * Reports an error found while rendering, once per distinct message. It waits for an
- * effect because `onError` is often a state setter, and calling one during render loops.
+ * Reports an error found while rendering, once per distinct message and scope. It waits for
+ * an effect because `onError` is often a state setter, and calling one during render loops.
  */
-export function useReportError(error, onError) {
+export function useReportError(error, scope, onError) {
     const message = error ? describeError(error) : null;
     // Effects never run on the server.
     if (error && typeof window === "undefined")
-        onError?.(error);
+        onError?.(asError(error));
     React.useEffect(() => {
         if (error)
-            onError?.(error);
-    }, [message]);
-}
-function fingerprint(source) {
-    try {
-        return JSON.stringify(source) ?? "";
-    }
-    catch {
-        return "";
-    }
+            onError?.(asError(error));
+    }, [message, scope, !onError]);
 }
 /** Keeps a component that throws from unmounting the page around it. Client only: React has no boundary on the server. */
 export class RenderBoundary extends React.Component {
-    state = { error: null, failedOn: null };
+    state = {
+        failed: false,
+        error: null,
+        source: this.props.source,
+        catalog: this.props.catalog,
+    };
+    reported = null;
     static getDerivedStateFromError(error) {
-        return { error };
+        return { failed: true, error };
     }
-    static getDerivedStateFromProps(props, state) {
-        if (!state.error)
+    static getDerivedStateFromProps({ source, catalog }, state) {
+        if (source === state.source && catalog === state.catalog)
             return null;
-        // Compared by content: a host that builds the spec inline passes a new object on every render.
-        const current = fingerprint(props.source);
-        if (state.failedOn === null)
-            return { failedOn: current };
-        return state.failedOn === current ? null : { error: null, failedOn: null };
+        return { failed: false, error: null, source, catalog };
+    }
+    componentDidUpdate() {
+        if (!this.state.failed)
+            this.reported = null;
     }
     componentDidCatch(error) {
-        this.props.onError?.(error);
+        // A host that builds the spec inline retries on every render. Reporting the same failure
+        // again would loop when onError is a state setter.
+        const message = describeError(error);
+        if (message === this.reported)
+            return;
+        this.reported = message;
+        this.props.onError?.(asError(error));
     }
     render() {
-        if (!this.state.error)
+        if (!this.state.failed)
             return this.props.children;
         return (_jsxs(ErrorBox, { children: ["L\u1ED7i hi\u1EC3n th\u1ECB [", this.props.label, "]: ", describeError(this.state.error)] }));
     }

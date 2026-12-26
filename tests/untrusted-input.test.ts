@@ -91,6 +91,18 @@ test("a chart accepts a very long series and refuses infinite values", () => {
   assert.ok(html.includes("Lỗi xác thực"));
 });
 
+test("a chart spanning the whole number range has no NaN", () => {
+  const dataPoints = [{ label: "a", value: -1e308 }, { label: "b", value: 0 }, { label: "c", value: 1e308 }];
+  const html = render(stack({ id: "a", type: "trend_chart", props: { title: "t", dataPoints } }));
+  assert.ok(html.includes("<svg"));
+  assert.ok(!html.includes("NaN"));
+});
+
+test("a non-text title does not break server rendering", () => {
+  const html = render({ layout: "dashboard", title: { a: 1 }, description: [{}], components: [{ id: "a", type: "metric_card", props: { title: "Còn đây", value: "1" } }] });
+  assert.ok(html.includes("Còn đây"));
+});
+
 test("markup inside any text field stays text", () => {
   const payloads = ['<img src=x onerror="alert(1)">', "<script>alert(1)</script>", '"><svg onload=alert(1)>', "<img src=x onerr"];
   const poison = (v: any, p: string): any =>
