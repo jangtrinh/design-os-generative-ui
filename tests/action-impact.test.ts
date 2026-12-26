@@ -63,10 +63,13 @@ test("a composed widget takes the level of its actions unless it states one", as
   const widget = (extra: object) => ({
     ops: { ...defaultCatalog.kanban_board, id: "ops", name: "Restartable", system1Criteria: "restartable", description: "", ...extra },
   }) as any;
-  const level = async (extra: object) =>
-    (await new DesignOSComposer({ localOnly: true }, widget(extra)).compose("restartable")).spec.blastRadius;
+  const compose = async (extra: object) =>
+    (await new DesignOSComposer({ localOnly: true }, widget(extra)).compose("restartable")).spec;
+  const level = async (extra: object) => (await compose(extra)).blastRadius;
   assert.equal(await level({}), "low");
   assert.equal(await level({ actions: [unlabelled] }), "critical");
   assert.equal(await level({ actions: [{ ...unlabelled, blastRadius: "medium" }] }), "medium");
   assert.equal(await level({ actions: [unlabelled], blastRadius: "low" }), "low");
+  const { components } = await compose({ actions: [unlabelled] });
+  assert.equal(components[0].actions?.[0].blastRadius, "critical");
 });
