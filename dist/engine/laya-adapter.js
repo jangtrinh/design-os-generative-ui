@@ -1,19 +1,24 @@
 export const DEFAULT_LAYA_ENDPOINT = "http://127.0.0.1:8000/predict";
-/** True when a URL can only reach the machine this code runs on. */
+/**
+ * True when a URL can only reach the machine this code runs on. Names under .localhost do not
+ * count: browsers pin them to loopback, but Node asks the system resolver.
+ */
 export function isLoopbackUrl(url) {
     let host;
     try {
-        // A relative URL goes to the server that delivered the page.
-        host = new URL(url, globalThis.location?.href).hostname;
+        // The same base that fetch uses for a relative URL.
+        host = new URL(url, globalThis.document?.baseURI).hostname;
     }
     catch {
         return false;
     }
-    return host === "localhost" || host.endsWith(".localhost") || host === "[::1]" || /^127(\.\d{1,3}){3}$/.test(host);
+    return host === "localhost" || host === "[::1]" || /^127(\.\d{1,3}){3}$/.test(host);
 }
 export class LayaAdapter {
     endpoint;
-    constructor(endpoint = DEFAULT_LAYA_ENDPOINT) {
+    redirect;
+    constructor(endpoint = DEFAULT_LAYA_ENDPOINT, redirect = "follow") {
+        this.redirect = redirect;
         this.endpoint = endpoint;
     }
     async predict(request, timeoutMs = 500) {
@@ -24,6 +29,7 @@ export class LayaAdapter {
                 method: "POST",
                 headers: { "Content-Type": "application/json" },
                 body: JSON.stringify(request),
+                redirect: this.redirect,
                 signal: controller.signal,
             });
             if (!resp.ok) {

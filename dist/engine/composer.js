@@ -70,7 +70,7 @@ export class DesignOSComposer {
         // 2. Cascade Layer 1: Local Laya-MLX (<10ms, $0)
         if (!forceCloud) {
             try {
-                const layaResp = await new LayaAdapter(localEndpoint).predict({
+                const layaResp = await new LayaAdapter(localEndpoint, localOnly ? "error" : "follow").predict({
                     state: `User UI Request: "${prompt}"`,
                     questions,
                 }, localTimeoutMs);
