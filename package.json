@@ -1,7 +1,7 @@
 {
   "name": "design-os-generative-ui",
   "version": "0.1.0",
-  "description": "Ultra-fast System 1 Generative UI engine powered by Laya-MLX and TypeSafe JEV Cascade Router",
+  "description": "React library that turns a prompt into a screen built only from your approved components: a JSON spec, checked with Zod, rendered with React.",
   "license": "SEE LICENSE IN LICENSE",
   "type": "module",
   "main": "./dist/index.js",

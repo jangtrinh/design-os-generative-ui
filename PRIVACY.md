@@ -17,7 +17,7 @@
 A request to Laya or to TypeSafe carries:
 
 - the full text of the prompt;
-- the name and the `system1Criteria` text of every widget in the catalog you pass, including your own widgets.
+- the id, the name and the `system1Criteria` text of every widget in the catalog you pass, including your own widgets.
 
 It does not carry the composed spec, your data, or anything the user types into a rendered widget.
 

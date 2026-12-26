@@ -4,7 +4,7 @@
 # jekyll-seo-tag emits <title>, <meta name="description">, Open Graph and JSON-LD;
 # jekyll-sitemap emits sitemap.xml for Google Search Console.
 title: design-os-generative-ui
-description: Source-available generative UI runtime and guidelines for Claude Artifacts, ChatGPT Canvas, and Gemini: streaming HTML sanitizer, morphdom diffing, Chart.js, KaTeX, Mermaid, and Three.js.
+description: "React library that turns a prompt into a screen built only from your approved components: a JSON spec, checked with Zod, rendered with React."
 url: https://jangtrinh.github.io
 baseurl: /design-os-generative-ui
 lang: en
